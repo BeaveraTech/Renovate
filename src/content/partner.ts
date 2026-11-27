@@ -1,0 +1,146 @@
+export const partnerContent = {
+  hero: {
+    title: "Partner With Renovate.",
+    wordmark: "Renovate.",
+    description:
+      "Align your brand with a high-engagement, purpose-driven reality show reaching millions of families, young viewers, Design Creatives, skilled Craftmen/women, real estate enthusiasts, and brands through entertainment, creativity and social impact.",
+    buttonLabel: "Request the sponsorship deck",
+    portraitsAlt: "Placeholder portraits of Renovate. partners",
+  },
+  why: {
+    title: "Why Partner With Us",
+    subtitle: "A Partnership That Goes Beyond Advertising.",
+    items: [
+      {
+        title: "Brand Visibility",
+        description: "Connect with audiences across multiple platforms.",
+        icon: "megaphone",
+      },
+      {
+        title: "Content Integration",
+        description: "Showcase your products through real experiences.",
+        icon: "video",
+      },
+      {
+        title: "Audience Engagement",
+        description: "Connect with consumers and communities.",
+        icon: "users",
+      },
+      {
+        title: "Social Impact",
+        description: "Contribute to better living and creative opportunities.",
+        icon: "heart",
+      },
+    ],
+  },
+  opportunities: {
+    title: "Sponsorship Opportunities",
+    items: [
+      {
+        title: "Headline / Title Sponsor",
+        description:
+          "Exclusive broadcast naming rights (“Renovate sponsored by [Your Brand]”), prime episode integration, and dominant logo placement across all channels.",
+        icon: "home",
+      },
+      {
+        title: "Category / Material Sponsors",
+        description:
+          "For cement, paint, roofing, interior, decor, lighting, and fitting manufacturers. Product placement integrated naturally into real home transformations.",
+        icon: "chart",
+      },
+      {
+        title: "Craft Partners",
+        description: "Tilers, Plumbers, masonry, ......",
+        icon: "home",
+      },
+      {
+        title: "Partner Sponsor",
+        description:
+          "Beverage/refreshment, home insurance, production/media, fashion and hospitality, and logistics companies empowering the renovation process.",
+        icon: "chart",
+      },
+      {
+        title: "Media and Distribution Partner",
+        description:
+          "Collaborate with Renovate. to extend content distribution, increase visibility and support the promotion of the show and its associated activities.",
+        icon: "home",
+      },
+      {
+        title: "Project and Roadshow Partnerships",
+        description:
+          "Support specific transformation projects, roadshows, community activities or special initiatives within the Renovate. platform.",
+        icon: "chart",
+      },
+    ],
+  },
+  platform: {
+    title: "A Platform for Everyone.",
+    description:
+      "From everyday viewers and homeowners to young creatives, professionals and industry stakeholders, Renovate. connects with audiences through relatable stories and remarkable transformations.",
+    images: [
+      {
+        src: "/images/partner/family1.jpg",
+        alt: "Placeholder for a family watching a renovation story",
+        width: 415,
+        height: 277,
+      },
+      {
+        src: "/images/partner/creatives1.jpg",
+        alt: "Placeholder for creative professionals collaborating",
+        width: 415,
+        height: 277,
+      },
+      {
+        src: "/images/partner/workshop1.jpg",
+        alt: "Placeholder for a home renovation workshop",
+        width: 415,
+        height: 277,
+      },
+    ],
+  },
+  pillars: {
+    title: "Renovate. Core Pillars",
+    items: [
+      {
+        number: "01",
+        title: "Entertainment",
+        description:
+          "Competition, creative challenges, personalities, human stories and remarkable reveals that give audiences something exciting to watch and follow.",
+      },
+      {
+        number: "02",
+        title: "Transformation",
+        description:
+          "Real homes, practical challenges and innovative solutions that demonstrate what is possible when creativity meets craftsmanship.",
+      },
+      {
+        number: "03",
+        title: "Social Impact",
+        description:
+          "A commitment to promoting dignity, functionality, safety, accessibility and better living experiences while creating opportunities for Nigerian creative professionals and skilled Makers.",
+      },
+    ],
+  },
+  pack: {
+    title: "Request the Partner Pack",
+    description:
+      "Fill out the form below to receive our confidential Season One Sponsor Deck & Opportunity Breakdown",
+    submitLabel: "Submit",
+    fields: {
+      companyName: "Company / Organization Name",
+      contactName: "Contact Person Name",
+      email: "Corporate Email Address",
+      phone: "Phone / WhatsApp Number",
+      interest: "Partnership Interest",
+      placeholder: "Type here",
+      select: "Select",
+      options: [
+        { label: "Headline / Title Sponsor", value: "title" },
+        { label: "Category / Material Sponsor", value: "material" },
+        { label: "Craft Partner", value: "craft" },
+        { label: "Media and Distribution Partner", value: "media" },
+        { label: "Project and Roadshow Partner", value: "project" },
+      ],
+    },
+  },
+} as const;

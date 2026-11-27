@@ -1,0 +1,88 @@
+/* ==========================================================================
+   RENOVATE. DESIGN TOKENS: THE SINGLE SOURCE OF TRUTH
+   --------------------------------------------------------------------------
+   Every colour, font, size, weight and spacing value in the app lives here.
+   To change a value, change it in this file only.
+
+   Tailwind v4 reads the @theme block and:
+     1. generates utilities from it (bg-color1, text-header, p-pad-md ...)
+     2. exposes each token as a CSS variable (var(--color-color1) ...)
+   so Tailwind classes AND plain CSS both read from this one place.
+
+   RULE: never hardcode a hex, px, or font-weight anywhere else in the app.
+   ========================================================================== */
+
+@theme {
+  /* ---- Colours ---------------------------------------------------------- */
+  --color-color1: #ff5a36; /* orange: primary CTA, accents, logo dot */
+  --color-color2: #073b3a; /* deep green: headings, buttons, dark sections */
+  --color-color3: #142332; /* navy: footer, dark cards */
+  --color-bg1: #f6f0e6; /* cream: default page background */
+  --color-bg2: #d6ae624d; /* cream: page background */
+  --color-bgwhite: #ffffff; /* white: cards, inputs */
+  --color-textdark: #5e5e5e; /* body text */
+  --color-textlight: #d0d5dd; /* text on dark backgrounds */
+  --color-divider-subtle: color-mix(in srgb, var(--color-textlight) 20%, transparent);
+
+  /* ---- Typography: sizes ------------------------------------------------ */
+  --text-header: 40px;
+  --text-header-mobile: 28px;
+  --text-header--line-height: 1.2;
+  --text-hero: 48px;
+  --text-hero-tablet: 40px;
+  --text-hero-mobile: 36px;
+  --text-hero--line-height: 1.05;
+  --text-hero-tablet--line-height: 1.05;
+  --text-hero-mobile--line-height: 1.1;
+  --text-display: clamp(2.5rem, 11vw, 6rem);
+  --text-display--line-height: 1;
+  --text-about-column: 20px;
+  --text-title: 20px;
+  --text-subtitle: 16px;
+  --text-title--line-height: 1.4;
+
+  /* ---- Typography: weights ---------------------------------------------- */
+  --font-weight-bold: 700; /* bold */
+  --font-weight-semibold: 600; /* textSemibold */
+  --font-weight-regular: 400; /* textRegular */
+
+  /* ---- Typography: spacing ---------------------------------------------- */
+  --tracking-track1: 0.08em;
+  --tracking-body: 0em;
+
+  /* ---- Spacing / padding ------------------------------------------------ */
+  --spacing-pad-xs: 16px; /* paddingXS */
+  --spacing-pad-md: 20px; /* paddingMD */
+  --spacing-pad-lg: 40px; /* paddingLG */
+  --spacing-hero-dot: 8px;
+
+  /* ---- Layout ---------------------------------------------------------- */
+  --container-max-width: 1200px;
+  --height-home-hero: 36rem;
+  --height-hero-mobile-image: 9rem;
+  --object-position-home-hero: right center;
+  --width-judge-card-mobile: 60%;
+  --width-judge-card-tablet: 30%;
+  --aspect-judge-portrait: 4 / 5;
+  --aspect-about-hero-main: 16 / 9;
+  --aspect-about-hero-strip: 4.5 / 1;
+  --object-position-about-hero-strip: center 65%;
+
+  /* ---- Radii ------------------------------------------------------------ */
+  --radius-small: 8px;
+  --radius-medium: 12px;
+  --radius-large: 20px;
+  --radius-pill: 9999px;
+  --radius-section-curve: 48px;
+
+  /* ---- Shadows ---------------------------------------------------------- */
+  --shadow-card: 0 8px 24px rgb(20 35 50 / 8%);
+}
+
+/* Font families reference the next/font variables set in src/lib/fonts.ts.
+   `inline` is required because these values point at other variables. */
+@theme inline {
+  --font-heading: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-playfair-display), Georgia, serif;
+}

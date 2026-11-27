@@ -1,26 +1,42 @@
 @import "tailwindcss";
+@import "../styles/tokens.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* Base styles. Values come from tokens.css only. */
+@layer base {
+  body {
+    background-color: var(--color-bg1);
+    color: var(--color-textdark);
+    font-family: var(--font-body);
+    font-weight: var(--font-weight-regular);
+  }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-color2);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.home-hero-overlay {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-color2) 12%,
+    color-mix(in srgb, var(--color-color2) 20%, transparent) 42%,
+    transparent 50%
+  );
+}
+
+.section-curve {
+  border-radius: 50% 50% 0 0 / var(--radius-section-curve) var(--radius-section-curve) 0 0;
+}
+
+.scrollbar-hidden {
+  scrollbar-width: none;
+}
+
+.scrollbar-hidden::-webkit-scrollbar {
+  display: none;
 }
