@@ -3,12 +3,14 @@
 import { createContext, useCallback, useContext, useState, type ReactNode } from "react";
 import { WaitlistModal } from "./WaitlistModal";
 import { PartnerPackModal } from "./PartnerPackModal";
+import { SuccessModal, type SuccessVariant } from "./SuccessModal";
 
 export type WaitlistTab = "designer" | "home";
 
 export interface ModalContextValue {
   openWaitlist: (tab?: WaitlistTab) => void;
   openPartnerPack: () => void;
+  openSuccess: (variant: SuccessVariant, returnFocusElement?: HTMLElement | null) => void;
   close: () => void;
 }
 
@@ -22,25 +24,71 @@ export function ModalProvider({ children }: ModalProviderProps) {
   const [waitlistOpen, setWaitlistOpen] = useState(false);
   const [waitlistTab, setWaitlistTab] = useState<WaitlistTab>("designer");
   const [partnerPackOpen, setPartnerPackOpen] = useState(false);
+  const [successOpen, setSuccessOpen] = useState(false);
+  const [successVariant, setSuccessVariant] = useState<SuccessVariant>("waitlist");
+  const [successReturnFocus, setSuccessReturnFocus] = useState<HTMLElement | null>(null);
+  const [formReturnFocus, setFormReturnFocus] = useState<HTMLElement | null>(null);
 
   const openWaitlist = useCallback((tab: WaitlistTab = "designer") => {
+    setFormReturnFocus(
+      document.activeElement instanceof HTMLElement ? document.activeElement : null,
+    );
     setWaitlistTab(tab);
     setWaitlistOpen(true);
+    setPartnerPackOpen(false);
+    setSuccessOpen(false);
   }, []);
 
-  const openPartnerPack = useCallback(() => setPartnerPackOpen(true), []);
+  const openPartnerPack = useCallback(() => {
+    setFormReturnFocus(
+      document.activeElement instanceof HTMLElement ? document.activeElement : null,
+    );
+    setPartnerPackOpen(true);
+    setWaitlistOpen(false);
+    setSuccessOpen(false);
+  }, []);
+  const openSuccess = useCallback(
+    (variant: SuccessVariant, returnFocusElement?: HTMLElement | null) => {
+      setSuccessVariant(variant);
+      setSuccessReturnFocus(returnFocusElement ?? formReturnFocus);
+      setWaitlistOpen(false);
+      setPartnerPackOpen(false);
+      setSuccessOpen(true);
+    },
+    [formReturnFocus],
+  );
   const closeWaitlist = useCallback(() => setWaitlistOpen(false), []);
   const closePartnerPack = useCallback(() => setPartnerPackOpen(false), []);
+  const closeSuccess = useCallback(() => setSuccessOpen(false), []);
   const close = useCallback(() => {
     setWaitlistOpen(false);
     setPartnerPackOpen(false);
+    setSuccessOpen(false);
   }, []);
 
   return (
-    <ModalContext.Provider value={{ openWaitlist, openPartnerPack, close }}>
+    <ModalContext.Provider value={{ openWaitlist, openPartnerPack, openSuccess, close }}>
       {children}
-      <WaitlistModal open={waitlistOpen} initialTab={waitlistTab} onClose={closeWaitlist} />
-      <PartnerPackModal open={partnerPackOpen} onClose={closePartnerPack} />
+      <WaitlistModal
+        open={waitlistOpen}
+        initialTab={waitlistTab}
+        onClose={closeWaitlist}
+        onSuccess={() => {
+          closeWaitlist();
+          openSuccess("waitlist");
+        }}
+      />
+      <PartnerPackModal
+        open={partnerPackOpen}
+        onClose={closePartnerPack}
+        onSuccess={() => openSuccess("partner")}
+      />
+      <SuccessModal
+        open={successOpen}
+        variant={successVariant}
+        onClose={closeSuccess}
+        returnFocusElement={successReturnFocus}
+      />
     </ModalContext.Provider>
   );
 }

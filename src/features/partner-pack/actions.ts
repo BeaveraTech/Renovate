@@ -7,6 +7,6 @@ export interface PartnerPackResult {
 
 export async function submitPartnerPack(_input: PartnerPackInput): Promise<PartnerPackResult> {
   void _input;
-  // TODO: Connect partner pack requests to the production email, CRM, or file delivery service.
-  return { ok: false, message: "Partner pack submission is not configured yet." };
+  // TODO: Replace this UI prototype response with the production email, CRM, or file delivery submission.
+  return { ok: true, message: "Partner pack request received." };
 }

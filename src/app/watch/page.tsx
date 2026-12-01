@@ -14,8 +14,8 @@ export default function WatchPage() {
     <main className="flex-1 bg-bg1 py-pad-lg">
       <Container className="grid gap-pad-lg">
         <div className="mx-auto grid max-w-5xl gap-pad-xs text-center">
-          <h1 className="text-[60px]">{watchContent.title}</h1>
-          <p className="text-[25px] text-[#737373]">{watchContent.description}</p>
+          <h1 className="text-watch-heading">{watchContent.title}</h1>
+          <p className="text-watch-description text-[#737373]">{watchContent.description}</p>
         </div>
         <YouTubeCard />
         <SocialLinks />

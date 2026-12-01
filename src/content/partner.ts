@@ -6,6 +6,12 @@ export const partnerContent = {
       "Align your brand with a high-engagement, purpose-driven reality show reaching millions of families, young viewers, Design Creatives, skilled Craftmen/women, real estate enthusiasts, and brands through entertainment, creativity and social impact.",
     buttonLabel: "Request the sponsorship deck",
     portraitsAlt: "Placeholder portraits of Renovate. partners",
+    mainImage: {
+      src: "/images/partner/hero.png",
+      alt: "Placeholder for Renovate. partners",
+      width: 560,
+      height: 560,
+    },
   },
   why: {
     title: "Why Partner With Us",

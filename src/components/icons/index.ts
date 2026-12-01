@@ -1,6 +1,8 @@
+export { CloseIcon } from "./CloseIcon";
 export { FacebookIcon } from "./FacebookIcon";
 export { InstagramIcon } from "./InstagramIcon";
 export { LinkedInIcon } from "./LinkedInIcon";
+export { MenuIcon } from "./MenuIcon";
 export { TikTokIcon } from "./TikTokIcon";
 export { WhatsAppIcon } from "./WhatsAppIcon";
 export { XIcon } from "./XIcon";

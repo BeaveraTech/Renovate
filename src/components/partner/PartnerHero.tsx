@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/layout/Container";
 import { useModal } from "@/components/modals/ModalProvider";
@@ -17,26 +18,14 @@ export function PartnerHero() {
             {partnerContent.hero.buttonLabel}
           </Button>
         </div>
-        <div
-          className="grid grid-cols-3 items-center gap-pad-xs"
-          aria-label={partnerContent.hero.portraitsAlt}
-        >
-          <div className="relative col-span-3 mx-auto w-full max-w-sm">
-            <div className="grid grid-cols-3 gap-pad-xs">
-              {Array.from({ length: 9 }, (_, index) => (
-                <div
-                  key={index}
-                  role="img"
-                  aria-label={`${partnerContent.hero.portraitsAlt}, tile ${index + 1}`}
-                  className={`aspect-square rounded-medium ${index % 2 === 0 ? "bg-bg1" : "bg-textlight"}`}
-                />
-              ))}
-            </div>
-            <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-medium bg-bgwhite px-pad-xs py-pad-xs text-title font-semibold text-color2 shadow-card">
-              {partnerContent.hero.wordmark}
-            </span>
-          </div>
-        </div>
+        <Image
+          src={partnerContent.hero.mainImage.src}
+          alt={partnerContent.hero.mainImage.alt}
+          width={partnerContent.hero.mainImage.width}
+          height={partnerContent.hero.mainImage.height}
+          sizes="(min-width: 1024px) 384px, 100vw"
+          className="mx-auto h-auto w-full max-w-sm"
+        />
       </Container>
     </section>
   );

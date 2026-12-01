@@ -8,9 +8,10 @@ export interface WaitlistModalProps {
   open: boolean;
   initialTab: WaitlistTab;
   onClose: () => void;
+  onSuccess: () => void;
 }
 
-export function WaitlistModal({ open, initialTab, onClose }: WaitlistModalProps) {
+export function WaitlistModal({ open, initialTab, onClose, onSuccess }: WaitlistModalProps) {
   return (
     <Modal
       open={open}
@@ -19,7 +20,14 @@ export function WaitlistModal({ open, initialTab, onClose }: WaitlistModalProps)
       description="Joining is 100% free, takes 1 minute, and reserves your spot for when official applications open on January 18."
       className="max-w-screen-lg"
     >
-      <WaitlistForm key={`${open}-${initialTab}`} initialTab={initialTab} />
+      <WaitlistForm
+        key={`${open}-${initialTab}`}
+        initialTab={initialTab}
+        onSuccess={() => {
+          onClose();
+          onSuccess();
+        }}
+      />
     </Modal>
   );
 }

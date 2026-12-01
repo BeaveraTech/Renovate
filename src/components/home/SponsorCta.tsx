@@ -15,7 +15,7 @@ export function SponsorCta() {
       <Container>
         <div className="mx-auto grid justify-items-center gap-pad-xs">
           <p className="font-semibold text-color1">{content.eyebrow}</p>
-          <h2 className="text-header">{content.title}</h2>
+          <h2 className="text-title sm:text-header">{content.title}</h2>
           <Button variant="secondary" onClick={openPartnerPack}>
             {content.buttonLabel}
           </Button>

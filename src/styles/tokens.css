@@ -24,22 +24,63 @@
   --color-textlight: #d0d5dd; /* text on dark backgrounds */
   --color-divider-subtle: color-mix(in srgb, var(--color-textlight) 20%, transparent);
 
-  /* ---- Typography: sizes ------------------------------------------------ */
-  --text-header: 40px;
-  --text-header-mobile: 28px;
+  /* ---- Typography: standard sizes -------------------------------------- */
+  --text-header: clamp(1.75rem, calc(1.25rem + 2.5vw), 2.5rem);
   --text-header--line-height: 1.2;
-  --text-hero: 48px;
-  --text-hero-tablet: 40px;
-  --text-hero-mobile: 36px;
-  --text-hero--line-height: 1.05;
-  --text-hero-tablet--line-height: 1.05;
-  --text-hero-mobile--line-height: 1.1;
-  --text-display: clamp(2.5rem, 11vw, 6rem);
-  --text-display--line-height: 1;
-  --text-about-column: 20px;
-  --text-title: 20px;
-  --text-subtitle: 16px;
+  --text-title: clamp(1.125rem, calc(1rem + 0.625vw), 1.25rem);
   --text-title--line-height: 1.4;
+  --text-body: 1rem;
+  --text-body--line-height: 1.5;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.4;
+
+  /* ---- Typography: fluid display sizes --------------------------------- */
+  --text-hero: clamp(1.75rem, calc(1.25rem + 2.5vw), 3rem);
+  --text-hero--line-height: 1.05;
+  --text-about-wordmark: clamp(3.25rem, 16vw, 12.5rem);
+  --text-about-wordmark--line-height: 1;
+  --text-partner-wordmark: clamp(1.125rem, calc(1rem + 0.625vw), 1.25rem);
+  --text-partner-wordmark--line-height: 1.2;
+  --text-number: clamp(2.25rem, 12vw, 4rem);
+  --text-number--line-height: 1;
+  --text-judge-heading: clamp(2.25rem, 12vw, 4rem);
+  --text-judge-heading--line-height: 1.1;
+  --text-watch-heading: clamp(2.25rem, 12vw, 3.75rem);
+  --text-watch-heading--line-height: 1.1;
+  --text-teaser-copy: clamp(1.25rem, calc(1rem + 1.25vw), 1.75rem);
+  --text-teaser-copy--line-height: 1.5;
+  --text-about-overview: clamp(1.75rem, calc(1.25rem + 2vw), 2.8125rem);
+  --text-about-overview--line-height: 1.15;
+
+  /* ---- Typography: custom fluid sizes ---------------------------------- */
+  --text-copy-18: clamp(0.875rem, calc(0.75rem + 0.625vw), 1.125rem);
+  --text-copy-18--line-height: 1.5;
+  --text-copy-22: clamp(1rem, calc(0.75rem + 1vw), 1.375rem);
+  --text-copy-22--line-height: 1.5;
+  --text-copy-24: clamp(1rem, calc(0.75rem + 1.25vw), 1.5rem);
+  --text-copy-24--line-height: 1.5;
+  --text-copy-25: clamp(1rem, calc(0.75rem + 1.25vw), 1.5625rem);
+  --text-copy-25--line-height: 1.5;
+  --text-section-heading: clamp(1.5rem, calc(1rem + 2.5vw), 2.5rem);
+  --text-section-heading--line-height: 1.2;
+  --text-section-description: clamp(1rem, calc(0.875rem + 0.625vw), 1.25rem);
+  --text-section-description--line-height: 1.5;
+  --text-section-title: clamp(1.5rem, calc(1.25rem + 1.5vw), 1.875rem);
+  --text-section-title--line-height: 1.2;
+  --text-cta-title: clamp(1.5rem, calc(1rem + 2.5vw), 2.125rem);
+  --text-cta-title--line-height: 1.2;
+  --text-panel-title: clamp(1.75rem, calc(1.25rem + 1.25vw), 2.25rem);
+  --text-panel-title--line-height: 1.2;
+  --text-channel-title: clamp(1.5rem, calc(1rem + 1.875vw), 2.25rem);
+  --text-channel-title--line-height: 1.2;
+  --text-channel-copy: clamp(1rem, calc(0.75rem + 1.25vw), 1.5rem);
+  --text-channel-copy--line-height: 1.5;
+  --text-watch-description: clamp(1rem, calc(0.75rem + 1.25vw), 1.5625rem);
+  --text-watch-description--line-height: 1.5;
+  --text-founder-name: clamp(1.25rem, calc(1rem + 1.25vw), 1.75rem);
+  --text-founder-name--line-height: 1.2;
+  --text-founder-quote: clamp(1.125rem, calc(0.875rem + 1.25vw), 1.75rem);
+  --text-founder-quote--line-height: 1.4;
 
   /* ---- Typography: weights ---------------------------------------------- */
   --font-weight-bold: 700; /* bold */

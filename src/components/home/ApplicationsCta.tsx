@@ -16,7 +16,7 @@ export function ApplicationsCta() {
         <div className="grid gap-pad-md rounded-large border border-color1 bg-bgwhite p-pad-md md:grid-cols-[1fr_auto] md:items-center">
           <div className="grid gap-pad-xs md:max-w-[650px]">
             <p className="font-semibold text-color1">{content.eyebrow}</p>
-            <h2 className="text-[34px]">{content.title}</h2>
+            <h2 className="text-cta-title">{content.title}</h2>
             <p>{content.description} </p>
             <span className="text-color1">{content.label}</span>
           </div>

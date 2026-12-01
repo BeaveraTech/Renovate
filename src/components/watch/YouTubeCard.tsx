@@ -8,8 +8,8 @@ export function YouTubeCard() {
     <section className="rounded-large bg-color2 px-pad-md py-pad-lg text-center text-bgwhite sm:px-pad-lg">
       <div className="mx-auto grid max-w-4xl justify-items-center gap-pad-md">
         <YouTubeIcon className="size-pad-lg text-color1" />
-        <h2 className="text-[36px] text-bgwhite">{watchContent.channelTitle}</h2>
-        <p className="text-[24px]">{watchContent.channelDescription}</p>
+        <h2 className="text-channel-title text-bgwhite">{watchContent.channelTitle}</h2>
+        <p className="text-channel-copy">{watchContent.channelDescription}</p>
         <Link
           href={socialLinks.youtube.href}
           target="_blank"

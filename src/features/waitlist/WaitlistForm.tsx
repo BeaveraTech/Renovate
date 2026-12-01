@@ -33,7 +33,8 @@ export function WaitlistForm({
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setError("");
-    const form = new FormData(event.currentTarget);
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
     const input = {
       fullName: String(form.get("fullName") ?? ""),
       whatsapp: String(form.get("whatsapp") ?? ""),
@@ -48,7 +49,15 @@ export function WaitlistForm({
       setError(parsed.error.issues[0]?.message ?? "Please check the form and try again.");
       return;
     }
-    await submitWaitlist(parsed.data);
+    const result = await submitWaitlist(parsed.data);
+    if (!result.ok) {
+      setError(result.message);
+      return;
+    }
+
+    formElement.reset();
+    setTab(initialTab);
+    onTabChange?.(initialTab);
     onSuccess?.();
   };
 
@@ -56,7 +65,7 @@ export function WaitlistForm({
     <form className="grid gap-pad-md" onSubmit={handleSubmit} noValidate>
       <div className="flex items-center gap-[8px] rounded-large border border-color1 bg-[#D6AE6233] px-[30px] py-[14px] sm:gap-[12px]">
         <AlertCircle className="shrink-0 text-color1" aria-hidden="true" />
-        <p className="text-left text-[12px] font-semibold sm:text-subtitle">
+        <p className="text-left text-small font-semibold">
           Joining costs nothing and does not guarantee selection. Application fees apply only when
           formal applications open on Jan 18.
         </p>
@@ -92,38 +101,24 @@ export function WaitlistForm({
             <div className="col-span-2">
               <Select
                 name="designerType"
-                label="Type of Designer"
+                label="Area of Specialization"
                 options={[
                   { label: "Select", value: "" },
                   { label: "Architect", value: "architect" },
                   { label: "Interior Designer", value: "interior-designer" },
+                  { label: "Interior Architect", value: "interior-architect" },
                 ]}
-              />
-            </div>
-            <div className="col-span-2">
-              <Input
-                name="portfolio"
-                label="Portfolio or Instagram Link (Optional)"
-                placeholder="Type here"
               />
             </div>
           </>
         ) : (
           <>
             <div className="col-span-2">
-              <Select
-                name="homeIssue"
-                label="Type of Home Issue"
-                options={[
-                  { label: "Select", value: "" },
-                  { label: "Unsafe structure", value: "unsafe" },
-                  { label: "Severe dilapidation", value: "dilapidation" },
-                  { label: "Unfinished home", value: "unfinished" },
-                ]}
+              <Input
+                name="homeDescription"
+                label="Home (optional)	Tell us briefly about your home and what you would most like to change"
+                placeholder="Type here"
               />
-            </div>
-            <div className="col-span-2">
-              <Input name="homeDescription" label="Brief Description" placeholder="Type here" />
             </div>
           </>
         )}

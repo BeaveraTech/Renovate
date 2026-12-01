@@ -21,8 +21,8 @@ export function ProblemCards() {
             >
               <div className="relative rounded-medium border border-color2/60">
                 <div className="grid gap-pad-xs px-pad-md pt-pad-xs text-center">
-                  <h3 className="text-[30px] font-semibold text-color2">{problem.title}</h3>
-                  <p className="text-[22px] text-textdark">{problem.description}</p>
+                  <h3 className="text-section-title font-semibold text-color2">{problem.title}</h3>
+                  <p className="text-copy-22 text-textdark">{problem.description}</p>
                 </div>
                 <div className="relative mt-pad-xs aspect-video overflow-hidden rounded-t-full bg-bg1">
                   <Image

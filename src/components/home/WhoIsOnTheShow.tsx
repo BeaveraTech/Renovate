@@ -31,12 +31,12 @@ export function WhoIsOnTheShow() {
           ))}
         </div>
         <div className="mt-[44px] flex items-center justify-center gap-pad-md">
-          <div className="h-[1px] w-[120px] bg-textlight"></div>
+          <div className="h-[1px] w-[80px] bg-textlight sm:w-[120px]"></div>
           <div className="flex items-center gap-hero-dot rounded-pill bg-[#F2F6F2] px-pad-md py-[12px]">
-            <div className="h-[7px] w-[7px] rounded-full bg-color1"></div>
-            <p className="text-center">{homeContent.cast.badge}</p>
+            <div className="min-h-[7px] min-w-[7px] rounded-full bg-color1"></div>
+            <p className="text-center text-[10px]">{homeContent.cast.badge}</p>
           </div>
-          <div className="h-[1px] w-[120px] bg-textlight"></div>
+          <div className="h-[1px] w-[80px] bg-textlight sm:w-[120px]"></div>
         </div>
       </Container>
     </Section>

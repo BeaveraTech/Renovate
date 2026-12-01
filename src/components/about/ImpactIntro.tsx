@@ -21,7 +21,7 @@ export function ImpactIntro() {
         </div>
         <div className="mx-auto mt-pad-md grid gap-pad-xs text-center">
           <h2 className="mx-auto max-w-2xl text-header">{aboutContent.impact.title}</h2>
-          <p className="mx-auto max-w-5xl text-[25px] text-[#737373]">
+          <p className="mx-auto max-w-5xl text-copy-25 text-[#737373]">
             {aboutContent.impact.description}
           </p>
         </div>

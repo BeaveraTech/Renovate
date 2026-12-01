@@ -12,12 +12,14 @@ export function Judges() {
       <Section background="color2">
         <Container>
           <div className="mb-pad-lg flex flex-col gap-pad-xs pt-[30px] md:flex-row md:items-center md:justify-between">
-            <h2 className="text-[64px] text-[#F6F3EB]">{homeContent.judges.title}</h2>
-            <p className="text-[14px] text-textlight md:max-w-[20%]">
+            <h2 className="text-[28px] text-[#F6F3EB] sm:text-judge-heading">
+              {homeContent.judges.title}
+            </h2>
+            <p className="text-small text-textlight md:max-w-[20%]">
               {homeContent.judges.description}
             </p>
           </div>
-          <div className="scrollbar-hidden -mx-pad-xs mb-pad-lg flex snap-x snap-mandatory gap-pad-md overflow-x-auto border-y border-divider-subtle px-pad-xs py-[90px] xl:mx-0 xl:grid xl:grid-cols-5 xl:overflow-visible xl:px-0">
+          <div className="scrollbar-hidden mx-pad-xs mb-pad-lg flex snap-x snap-mandatory gap-pad-md overflow-x-auto border-y border-divider-subtle px-pad-xs py-pad-lg sm:py-[90px] xl:mx-0 xl:grid xl:grid-cols-5 xl:overflow-visible xl:px-0">
             {homeContent.judges.items.map((judge) => {
               const imagePath = join(process.cwd(), "public", judge.image.src.replace(/^\/+/, ""));
               const imageExists = existsSync(imagePath);

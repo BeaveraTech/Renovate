@@ -26,7 +26,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
             )}
             {...props}
           />
-          <label htmlFor={checkboxId} className="text-left text-[14px] font-semibold text-textdark">
+          <label htmlFor={checkboxId} className="text-left text-small font-semibold text-textdark">
             {label}
           </label>
         </div>

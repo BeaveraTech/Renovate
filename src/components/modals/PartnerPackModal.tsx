@@ -6,9 +6,10 @@ import { PartnerPackForm } from "@/features/partner-pack/PartnerPackForm";
 export interface PartnerPackModalProps {
   open: boolean;
   onClose: () => void;
+  onSuccess: () => void;
 }
 
-export function PartnerPackModal({ open, onClose }: PartnerPackModalProps) {
+export function PartnerPackModal({ open, onClose, onSuccess }: PartnerPackModalProps) {
   return (
     <Modal
       open={open}
@@ -16,7 +17,14 @@ export function PartnerPackModal({ open, onClose }: PartnerPackModalProps) {
       title="Partner With Renovate"
       description="Get the official partner pack, reach estimates, and custom integration options."
     >
-      <PartnerPackForm onSuccess={onClose} submitLabel="Request partner pack (PDF)" />
+      <PartnerPackForm
+        onSuccess={() => {
+          onClose();
+          onSuccess();
+        }}
+        submitLabel="Request partner pack (PDF)"
+        isModal
+      />
     </Modal>
   );
 }

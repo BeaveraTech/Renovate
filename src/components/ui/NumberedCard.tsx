@@ -23,12 +23,12 @@ export function NumberedCard({
       {...props}
     >
       <div className="mb-[37px] flex items-center border-b border-[#073B3A80] pb-[14px]">
-        <span className="flex-1 border-r border-[#073B3A80] text-[64px] font-semibold text-color1">
+        <span className="flex-1 border-r border-[#073B3A80] text-number font-semibold text-color1">
           {number}
         </span>
         <h3 className="flex-1 pl-[24px] text-title">{title}</h3>
       </div>
-      <p className="text-[#737373 text-[18px]">{description}</p>
+      <p className="text-copy-18 text-[#737373]">{description}</p>
     </div>
   );
 }

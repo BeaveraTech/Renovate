@@ -1,5 +1,4 @@
 import { aboutContent } from "@/content/about";
-import { Container } from "../layout/Container";
 
 export function VisionMission() {
   return (

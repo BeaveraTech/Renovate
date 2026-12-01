@@ -43,9 +43,11 @@ export function Footer({ className }: FooterProps) {
   const { openWaitlist } = useModal();
 
   return (
-    <footer className={cn("bg-bgwhite px-pad-xs pt-[56px] pb-[50px]", className)}>
+    <footer
+      className={cn("bg-bgwhite py-pad-xs sm:px-pad-xs md:pt-[56px] md:pb-[50px]", className)}
+    >
       <Container>
-        <div className="mx-auto grid w-full max-w-screen-xl gap-pad-lg rounded-large border-b-4 border-color2 bg-color3 p-pad-lg text-bgwhite md:grid-cols-2 md:gap-pad-md">
+        <div className="mx-auto grid w-full max-w-screen-xl gap-pad-lg rounded-large border-b-4 border-color2 bg-color3 p-pad-xs text-bgwhite md:grid-cols-2 md:gap-pad-md md:p-pad-lg">
           <div className="col-span-1 max-w-[436px]">
             <Logo />
 
@@ -81,7 +83,7 @@ export function Footer({ className }: FooterProps) {
                 );
               })}
             </div>
-            <p className="mt-pad-xs text-subtitle text-textlight">
+            <p className="text-subtitle mt-pad-xs text-textlight">
               A live show where Nigeria&apos;s top design creatives compete to transform real family
               homes. You watch, you vote, and one family gets a new beginning..
             </p>

@@ -36,7 +36,7 @@ export function Hero() {
               <p className="font-semibold">{homeContent.hero.eyebrow}</p>
               <span aria-hidden="true" className="h-px max-w-[80px] flex-1 bg-color1" />
             </div>
-            <h1 className="font-display text-hero-mobile font-semibold text-bgwhite md:text-hero-tablet lg:text-hero">
+            <h1 className="font-display text-hero font-semibold text-bgwhite">
               <span className="block">{homeContent.hero.headline.firstLine}</span>
               <span className="block text-color1">{homeContent.hero.headline.accentLine}</span>
               <span className="block">{homeContent.hero.headline.finalLine}</span>

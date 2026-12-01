@@ -27,7 +27,7 @@ export function Team() {
                 />
               </div>
               <h3 className="text-title">{member.name}</h3>
-              <p className="text-subtitle text-color1">{member.role}</p>
+              <p className="text-body text-color1">{member.role}</p>
             </article>
           ))}
         </div>

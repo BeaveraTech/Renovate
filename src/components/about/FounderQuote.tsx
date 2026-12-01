@@ -12,11 +12,13 @@ export function FounderQuote() {
               {founder.initials}
             </span>
             <div>
-              <h2 className="text-[28px] font-semibold">{founder.name}</h2>
+              <h2 className="text-founder-name font-semibold">{founder.name}</h2>
               <p className="text-title text-color1">{founder.role}</p>
             </div>
           </div>
-          <p className="border-l-4 border-color1 pl-pad-xs text-[28px] italic">{`“${founder.quote}”`}</p>
+          <p className="border-l-4 border-color1 pl-pad-xs text-founder-quote italic">
+            {`“${founder.quote}”`}
+          </p>
         </blockquote>
       </Container>
     </section>

@@ -7,6 +7,8 @@
     background-color: var(--color-bg1);
     color: var(--color-textdark);
     font-family: var(--font-body);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
     font-weight: var(--font-weight-regular);
   }
 
@@ -17,6 +19,7 @@
     font-family: var(--font-heading);
     font-weight: var(--font-weight-semibold);
     color: var(--color-color2);
+    text-wrap: balance;
   }
 }
 

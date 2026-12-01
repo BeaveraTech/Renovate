@@ -9,19 +9,19 @@ export function CompanyInfo() {
       <Container>
         <div className="grid gap-pad-md rounded-large bg-color2 p-pad-md text-bgwhite sm:p-pad-lg">
           <div className="grid gap-pad-xs">
-            <h2 className="text-[36px] text-[#D6AE62]">{content.title}</h2>
-            <p className="text-[24px]">{content.description}</p>
+            <h2 className="text-panel-title text-[#D6AE62]">{content.title}</h2>
+            <p className="text-copy-24">{content.description}</p>
           </div>
           <dl className="grid gap-pad-md sm:grid-cols-2">
-            <div className="text-[24px]">
+            <div className="text-copy-24">
               <dt className="font-semibold text-[#D6AE62]">{content.entityLabel}</dt>
               <dd>{content.entity}</dd>
             </div>
-            <div className="text-[24px]">
+            <div className="text-copy-24">
               <dt className="font-semibold text-[#D6AE62]">{content.locationLabel}</dt>
               <dd>{siteConfig.contact.location}</dd>
             </div>
-            <div className="text-[24px]">
+            <div className="text-copy-24 break-words">
               <dt className="font-semibold text-[#D6AE62]">{content.emailLabel}</dt>
               <dd>
                 <a
@@ -32,7 +32,7 @@ export function CompanyInfo() {
                 </a>
               </dd>
             </div>
-            <div className="text-[24px]">
+            <div className="text-copy-24 break-words">
               <dt className="font-semibold text-[#D6AE62]">{content.whatsappLabel}</dt>
               <dd>{siteConfig.contact.whatsapp}</dd>
             </div>

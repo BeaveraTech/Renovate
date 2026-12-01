@@ -26,8 +26,10 @@ export function SectionHeading({
       {...props}
     >
       {eyebrow ? <p className="font-semibold text-color1">{eyebrow}</p> : null}
-      <h2 className="text-header">{title}</h2>
-      {description ? <p className="text-center text-title text-[#737373]">{description}</p> : null}
+      <h2 className="text-section-heading">{title}</h2>
+      {description ? (
+        <p className="text-center text-section-description text-[#737373]">{description}</p>
+      ) : null}
     </div>
   );
 }

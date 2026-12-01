@@ -17,7 +17,7 @@ export function WatchTeaser() {
       <Container className="py-[70px]">
         <div className="mx-auto grid w-full min-w-0 grid-cols-1 gap-pad-xs text-center">
           <h2 className="min-w-0 text-header text-bgwhite">{content.title}</h2>
-          <p className="mx-auto max-w-[1122px] text-header-mobile text-textlight">
+          <p className="mx-auto max-w-[1122px] text-body text-textlight sm:text-[18px]">
             {content.description}
           </p>
           <div

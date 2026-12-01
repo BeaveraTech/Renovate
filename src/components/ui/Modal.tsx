@@ -102,13 +102,13 @@ export function Modal({ open, onClose, title, description, children, className }
         >
           <X aria-hidden="true" className="m-auto text-bgwhite" />
         </button>
-        <h2 id={titleId} className="text-title font-bold sm:text-header">
+        <h2 id={titleId} className="text-header font-bold">
           {title}
         </h2>
         {description ? (
           <p
             id={descriptionId}
-            className="mx-auto mt-pad-xs max-w-[650px] text-subtitle sm:text-title"
+            className="mx-auto mt-pad-xs max-w-[650px] text-section-description"
           >
             {description}
           </p>

@@ -9,7 +9,7 @@ export function PartnerPackSection() {
         <div className="mx-auto rounded-large bg-color2 p-pad-md text-bgwhite sm:p-pad-lg sm:px-[90px]">
           <div className="mb-pad-lg grid justify-items-center gap-pad-xs text-center">
             <h2 className="text-header text-bgwhite">{partnerContent.pack.title}</h2>
-            <p className="max-w-818 text-[24px] text-textlight">
+            <p className="max-w-818 text-copy-24 text-textlight">
               {partnerContent.pack.description}
             </p>
           </div>
