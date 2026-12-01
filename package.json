@@ -8,15 +8,22 @@
     "start": "next start",
     "lint": "eslint",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "db:new": "supabase migration new",
+    "db:dry-run:dev": "node scripts/supabase-db.mjs dev --dry-run",
+    "db:push:dev": "node scripts/supabase-db.mjs dev",
+    "db:dry-run:prod": "node scripts/supabase-db.mjs prod --dry-run",
+    "db:push:prod": "node scripts/supabase-db.mjs prod"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
     "clsx": "^2.1.1",
     "lucide-react": "^1.76.0",
     "next": "16.4.5",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "react-hook-form": "^7.92.0",
+    "server-only": "^0.0.1",
     "tailwind-merge": "^3.7.0",
     "zod": "^4.6.7"
   },
@@ -30,6 +37,7 @@
     "eslint-config-prettier": "^10.1.9",
     "prettier": "^3.10.1",
     "prettier-plugin-tailwindcss": "^0.8.1",
+    "supabase": "^3.4.0",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

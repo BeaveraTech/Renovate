@@ -129,7 +129,6 @@ export const homeContent = {
     ],
   },
   judges: {
-    // TODO: confirm heading with owner; the design places a dash after "Meet".
     title: "Meet The Judges",
     description: "Guided by confirmed industry leaders and master crafts-personnel.",
     // TODO: confirm real judges.
@@ -138,7 +137,7 @@ export const homeContent = {
         name: "Aisha Ishaku",
         role: "Design Expert",
         image: {
-          src: "/images/home/judges.jpg",
+          src: "/images/home/aisha.jpeg",
           alt: "Portrait of judge Aisha Ishaku",
           width: 928,
           height: 1152,

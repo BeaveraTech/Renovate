@@ -1,3 +1,7 @@
+# Project documentation
+
+- Before touching forms, server actions, the database, env variables or `db:` scripts, read `docs/BACKEND.md`.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

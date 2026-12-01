@@ -94,7 +94,7 @@ export function Navbar({ className }: NavbarProps) {
 
   const handleJoinWaitlist = () => {
     closeMenu(true);
-    openWaitlist("designer");
+    openWaitlist("home");
   };
 
   return (
@@ -102,7 +102,7 @@ export function Navbar({ className }: NavbarProps) {
       <Container>
         <nav
           aria-label="Primary navigation"
-          className="mx-auto grid w-full max-w-screen-xl grid-cols-[1fr_auto] items-center gap-x-pad-xs py-pad-xs sm:px-pad-xs md:flex md:justify-between"
+          className="mx-auto grid w-full max-w-screen-xl grid-cols-[1fr_auto] items-center gap-x-pad-xs py-pad-xs md:flex md:justify-between"
         >
           <Link
             href="/"
@@ -118,8 +118,8 @@ export function Navbar({ className }: NavbarProps) {
                 href={link.href}
                 aria-current={pathname === link.href ? "page" : undefined}
                 className={cn(
-                  "transition-ease px-pad-xs py-[10px] text-center font-heading text-body tracking-track1 text-color3 hover:rounded-b-xl hover:border-b-2 hover:border-color2 hover:font-semibold focus-visible:ring-2 focus-visible:ring-color1 focus-visible:outline-none md:px-0 lg:px-pad-xs",
-                  pathname === link.href && "rounded-b-xl border-b-2 border-color2 font-semibold",
+                  "transition-ease border-b-2 border-transparent px-pad-xs py-[10px] text-center font-heading text-body tracking-track1 text-color3 hover:rounded-b-xl hover:border-color2 focus-visible:ring-2 focus-visible:ring-color1 focus-visible:outline-none md:px-0 lg:px-pad-xs",
+                  pathname === link.href && "rounded-b-xl border-color2 font-semibold",
                 )}
               >
                 {link.label}
@@ -128,7 +128,7 @@ export function Navbar({ className }: NavbarProps) {
           </div>
           <Button
             variant="primary"
-            onClick={() => openWaitlist("designer")}
+            onClick={() => openWaitlist("home")}
             className="hidden min-h-11 md:inline-flex"
           >
             Join Waitlist

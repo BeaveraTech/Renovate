@@ -81,14 +81,14 @@ export const aboutContent = {
         imageAlt: "Placeholder portrait of Nnaemeka Ezebuiro",
       },
       {
-        name: "Nnaemeka Ezebuiro",
+        name: "Funmilayo ",
         role: "Head of Marketing",
         imageAlt: "Placeholder portrait of Nnaemeka Ezebuiro",
       },
       {
-        name: "Nnaemeka Ezebuiro",
+        name: "Daniel Alonge",
         role: "Head of Technology",
-        imageAlt: "Placeholder portrait of Nnaemeka Ezebuiro",
+        imageAlt: "Placeholder portrait of Daniel Alonge",
       },
     ],
   },

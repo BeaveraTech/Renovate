@@ -143,9 +143,9 @@ export const partnerContent = {
       options: [
         { label: "Headline / Title Sponsor", value: "title" },
         { label: "Category / Material Sponsor", value: "material" },
-        { label: "Craft Partner", value: "craft" },
+        { label: "Barter Sponsor", value: "barter" },
         { label: "Media and Distribution Partner", value: "media" },
-        { label: "Project and Roadshow Partner", value: "project" },
+        { label: "Project Partnership", value: "project" },
       ],
     },
   },

@@ -120,15 +120,15 @@ function SuccessModalDialog({ variant, onClose, returnFocusElement }: SuccessMod
           entered ? "scale-100 opacity-100" : "scale-95 opacity-0"
         } md:px-[94px]`}
       >
-        {/* <button
+        <button
           ref={closeButtonRef}
           type="button"
           aria-label="Close success message"
           onClick={onClose}
-          className="absolute top-pad-xs right-pad-xs inline-flex size-11 items-center justify-center rounded-pill text-color2/70 hover:text-color2 focus-visible:ring-2 focus-visible:ring-color1 focus-visible:outline-none"
+          className="absolute top-pad-xs right-pad-xs inline-flex size-11 items-center justify-center rounded-pill text-color2/70 transition-colors hover:text-color2 focus-visible:ring-2 focus-visible:ring-color1 focus-visible:outline-none"
         >
           <CloseIcon className="size-5" />
-        </button> */}
+        </button>
 
         <p className="text-title font-semibold text-color2">{content.heading}</p>
         <div className="relative mx-auto mt-pad-xs size-18 md:size-24" aria-hidden="true">
@@ -156,7 +156,7 @@ function SuccessModalDialog({ variant, onClose, returnFocusElement }: SuccessMod
         </p>
         <nav
           aria-label="Follow Renovate on social media"
-          className="mt-pad-md grid grid-cols-6 rounded-medium bg-bgwhite p-pad-xs"
+          className="mt-pad-md grid grid-cols-3 rounded-medium bg-bgwhite p-pad-xs sm:grid-cols-6"
         >
           {socialPlatforms.map(({ key, Icon }) => {
             const social = socialLinks[key];

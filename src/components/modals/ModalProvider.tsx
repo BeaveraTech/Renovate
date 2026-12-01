@@ -5,7 +5,7 @@ import { WaitlistModal } from "./WaitlistModal";
 import { PartnerPackModal } from "./PartnerPackModal";
 import { SuccessModal, type SuccessVariant } from "./SuccessModal";
 
-export type WaitlistTab = "designer" | "home";
+export type WaitlistTab = "home" | "designer";
 
 export interface ModalContextValue {
   openWaitlist: (tab?: WaitlistTab) => void;
@@ -22,14 +22,14 @@ export interface ModalProviderProps {
 
 export function ModalProvider({ children }: ModalProviderProps) {
   const [waitlistOpen, setWaitlistOpen] = useState(false);
-  const [waitlistTab, setWaitlistTab] = useState<WaitlistTab>("designer");
+  const [waitlistTab, setWaitlistTab] = useState<WaitlistTab>("home");
   const [partnerPackOpen, setPartnerPackOpen] = useState(false);
   const [successOpen, setSuccessOpen] = useState(false);
   const [successVariant, setSuccessVariant] = useState<SuccessVariant>("waitlist");
   const [successReturnFocus, setSuccessReturnFocus] = useState<HTMLElement | null>(null);
   const [formReturnFocus, setFormReturnFocus] = useState<HTMLElement | null>(null);
 
-  const openWaitlist = useCallback((tab: WaitlistTab = "designer") => {
+  const openWaitlist = useCallback((tab: WaitlistTab = "home") => {
     setFormReturnFocus(
       document.activeElement instanceof HTMLElement ? document.activeElement : null,
     );

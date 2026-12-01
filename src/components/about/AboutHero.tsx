@@ -22,7 +22,7 @@ export function AboutHero() {
     <div className="bg-[#24483D] pb-pad-lg">
       <section className="bg-[#F3E7D0] pt-pad-md pb-pad-lg">
         <Container>
-          <h1 className="mb-pad-md font-heading text-about-wordmark font-bold whitespace-nowrap text-color2">
+          <h1 className="mb-pad-md font-heading text-[45px] font-bold whitespace-nowrap text-color2">
             Renovate<span className="text-color1">.</span>
           </h1>
           <div className="grid gap-pad-md lg:grid-cols-2 lg:items-stretch">

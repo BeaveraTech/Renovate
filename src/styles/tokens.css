@@ -36,7 +36,7 @@
 
   /* ---- Typography: fluid display sizes --------------------------------- */
   --text-hero: clamp(1.75rem, calc(1.25rem + 2.5vw), 3rem);
-  --text-hero--line-height: 1.05;
+  --text-hero--line-height: 1.25;
   --text-about-wordmark: clamp(3.25rem, 16vw, 12.5rem);
   --text-about-wordmark--line-height: 1;
   --text-partner-wordmark: clamp(1.125rem, calc(1rem + 0.625vw), 1.25rem);
