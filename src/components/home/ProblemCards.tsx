@@ -11,20 +11,24 @@ export function ProblemCards() {
         <SectionHeading
           title={homeContent.problems.title}
           description={homeContent.problems.description}
-          className="mt-[66px] mb-pad-lg max-w-[753px]"
+          className="mb-[24px] max-w-[753px] sm:mb-[30px] md:mb-[35px]"
         />
-        <div className="grid gap-pad-md pb-[40px] md:grid-cols-2">
+        <div className="flex flex-wrap justify-center gap-gap pb-stack-lg">
           {homeContent.problems.items.map((problem) => (
             <article
               key={problem.title}
-              className="rounded-large border border-color2 bg-bgwhite p-pad-xs text-center shadow-card"
+              className="w-full shrink-0 rounded-large border-0 border-color2 bg-bgwhite p-[20px] text-center shadow-none sm:rounded-[28px] sm:p-[24px] md:basis-[calc((100%_-_var(--spacing-gap))_/_2)] md:border md:shadow-problem-card"
             >
-              <div className="relative rounded-medium border border-color2/60">
-                <div className="grid gap-pad-xs px-pad-md pt-pad-xs text-center">
-                  <h3 className="text-section-title font-semibold text-color2">{problem.title}</h3>
-                  <p className="text-copy-22 text-textdark">{problem.description}</p>
+              <div className="justify-content relative flex h-full flex-col gap-pad-xs rounded-large border-0 border-[#073B3A99] md:gap-0 md:border overflow-hidden">
+                <div className="p:0 grid gap-[16px] text-center sm:p-pad-xs">
+                  <h3 className="text-[24px] leading-[31px] font-semibold text-color2 md:text-[28px] md:leading-[36px] xl:text-[30.73px] xl:leading-[42px]">
+                    {problem.title}
+                  </h3>
+                  <p className="text-[16px] leading-[25px] text-textdark md:text-[18px] md:leading-[28px] xl:text-[22px] xl:leading-[32px]">
+                    {problem.description}
+                  </p>
                 </div>
-                <div className="relative mt-pad-xs aspect-video overflow-hidden rounded-t-full bg-bg1">
+                <div className="problem-curve relative mt-auto aspect-video overflow-hidden bg-bg1">
                   <Image
                     src={problem.image.src}
                     alt={problem.image.alt}

@@ -83,3 +83,12 @@ export const socialLinks = {
     handle: "",
   },
 } as const;
+
+export const orderedSocialLinks = [
+  socialLinks.facebook,
+  socialLinks.twitter,
+  socialLinks.linkedin,
+  socialLinks.instagram,
+  socialLinks.whatsapp,
+  socialLinks.tiktok,
+] as const;

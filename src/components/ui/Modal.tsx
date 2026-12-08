@@ -78,7 +78,7 @@ export function Modal({ open, onClose, title, description, children, className }
 
   return createPortal(
     <div
-      className="fixed inset-0 z-50 z-9999 flex items-center justify-center bg-color3/80 p-pad-xs"
+      className="fixed inset-0 z-9999 flex items-center justify-center bg-color3/80 px-gutter md:items-center md:px-gutter md:py-gutter"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
@@ -90,7 +90,7 @@ export function Modal({ open, onClose, title, description, children, className }
         aria-labelledby={titleId}
         aria-describedby={description ? descriptionId : undefined}
         className={cn(
-          "relative max-h-[calc(100dvh-var(--spacing-pad-xs)*2)] scrollbar-none overflow-y-auto rounded-medium bg-bg1 px-pad-xs pt-[90px] pb-pad-lg text-center shadow-card sm:rounded-large sm:px-pad-md md:rounded-[60px] md:px-pad-lg lg:px-[114px]",
+          "relative flex h-[var(--modal-max-height)] max-h-[var(--modal-max-height)] w-full flex-col overflow-hidden rounded-large bg-bg1 px-gutter pt-stack-lg text-center shadow-card md:max-w-form md:rounded-large md:px-card md:pt-card lg:h-[var(--modal-desktop-max-height)] lg:max-h-[var(--modal-desktop-max-height)]",
           className,
         )}
       >
@@ -98,22 +98,26 @@ export function Modal({ open, onClose, title, description, children, className }
           type="button"
           aria-label="Close dialog"
           onClick={onClose}
-          className="absolute top-[24px] right-[24px] inline-flex h-[32px] w-[32px] rounded-pill bg-textdark text-color2 focus-visible:ring-2 focus-visible:ring-color1 focus-visible:outline-none sm:top-[44px] sm:right-[80px]"
+          className="absolute top-gutter right-gutter hidden min-h-control min-w-control items-center justify-center rounded-pill bg-textdark text-color2 focus-visible:ring-2 focus-visible:ring-color1 focus-visible:outline-none md:inline-flex"
         >
           <X aria-hidden="true" className="m-auto text-bgwhite" />
         </button>
-        <h2 id={titleId} className="text-header font-bold">
-          {title}
-        </h2>
-        {description ? (
-          <p
-            id={descriptionId}
-            className="mx-auto mt-pad-xs max-w-[650px] text-section-description"
-          >
-            {description}
-          </p>
-        ) : null}
-        <div className="mx-auto mt-pad-lg w-full max-w-[650px]">{children}</div>
+        <div className="shrink-0">
+          <h2 id={titleId} className="pr-0 md:pr-control text-[24px] md:text-header font-bold">
+            {title}
+          </h2>
+          {description ? (
+            <p
+              id={descriptionId}
+              className="mx-auto mt-stack-sm max-w-form text-[16px] md:text-section-description"
+            >
+              {description}
+            </p>
+          ) : null}
+        </div>
+        <div className="mx-auto mt-stack-lg flex min-h-0 w-full max-w-form flex-1 flex-col">
+          {children}
+        </div>
       </div>
     </div>,
     document.body,

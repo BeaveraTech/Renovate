@@ -15,7 +15,7 @@ export function Badge({ children, className, variant = "default", ...props }: Ba
   return (
     <span
       className={cn(
-        "inline-flex rounded-pill px-pad-xs py-pad-xs font-semibold",
+        "inline-flex rounded-pill px-pad-xs py-stack-sm font-semibold",
         variants[variant],
         className,
       )}

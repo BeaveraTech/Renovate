@@ -112,7 +112,15 @@ export function PartnerPackForm({
   };
 
   return (
-    <form className="grid gap-pad-md" onSubmit={handleSubmit(submit)} noValidate>
+    <form
+      className={
+        isModal
+          ? "grid h-full min-h-0 grid-rows-[minmax(0,1fr)_auto] gap-stack-sm pb-[16px]"
+          : "grid gap-stack-md"
+      }
+      onSubmit={handleSubmit(submit)}
+      noValidate
+    >
       <input
         {...register("company_website")}
         type="text"
@@ -122,25 +130,25 @@ export function PartnerPackForm({
         className="sr-only"
       />
       <input type="hidden" {...register("renderedAt", { valueAsNumber: true })} />
-      <div className="grid gap-pad-xs sm:grid-cols-2">
-        <div className={`${isModal ? "col-span-2" : "col-span-2 sm:col-span-1"}`}>
+      <div
+        className={isModal ? "grid min-h-0 content-start gap-stack-md overflow-y-auto" : "contents"}
+      >
+        <div className="xs:grid-cols-1 grid gap-gap md:grid-cols-2">
           <Input
             {...register("companyName")}
-            labelClassName={dark ? "text-[#D6AE62]" : undefined}
+            labelClassName={dark ? "text-gold" : undefined}
             className={
               dark
-                ? "border-textlight bg-color3 text-bgwhite placeholder:text-textlight"
+                ? "xs:grid-cols-1 border-textlight bg-color3 text-bgwhite placeholder:text-textlight md:grid-cols-2"
                 : undefined
             }
             label={labels.companyName}
             placeholder={labels.placeholder}
             error={fieldErrors.companyName}
           />
-        </div>
-        <div className={`${isModal ? "col-span-2" : "col-span-2 sm:col-span-1"}`}>
           <Input
             {...register("contactPerson")}
-            labelClassName={dark ? "text-[#D6AE62]" : undefined}
+            labelClassName={dark ? "text-gold" : undefined}
             className={
               dark
                 ? "border-textlight bg-color3 text-bgwhite placeholder:text-textlight"
@@ -150,11 +158,9 @@ export function PartnerPackForm({
             placeholder={labels.placeholder}
             error={fieldErrors.contactPerson}
           />
-        </div>
-        <div className={`${isModal ? "col-span-2" : "col-span-2 sm:col-span-1"}`}>
           <Input
             {...register("email")}
-            labelClassName={dark ? "text-[#D6AE62]" : undefined}
+            labelClassName={dark ? "text-gold" : undefined}
             className={
               dark
                 ? "border-textlight bg-color3 text-bgwhite placeholder:text-textlight"
@@ -165,11 +171,9 @@ export function PartnerPackForm({
             placeholder={labels.placeholder}
             error={fieldErrors.email}
           />
-        </div>
-        <div className={`${isModal ? "col-span-2" : "col-span-2 sm:col-span-1"}`}>
           <Input
             {...register("phone")}
-            labelClassName={dark ? "text-[#D6AE62]" : undefined}
+            labelClassName={dark ? "text-gold" : undefined}
             className={
               dark
                 ? "border-textlight bg-color3 text-bgwhite placeholder:text-textlight"
@@ -179,31 +183,33 @@ export function PartnerPackForm({
             placeholder={labels.placeholder}
             error={fieldErrors.phone}
           />
+          <div className="xs:col-span-1 sm:col-span-2">
+            <Select
+              {...register("partnershipType")}
+              options={[{ label: labels.select, value: "" }, ...labels.options]}
+              label={labels.interest}
+              labelClassName={dark ? "text-gold" : undefined}
+              className={dark ? "border-textlight bg-color3 text-bgwhite" : undefined}
+              error={fieldErrors.partnershipType}
+            />
+          </div>
         </div>
-        <div className="col-span-2">
-          <Select
-            {...register("partnershipType")}
-            options={[{ label: labels.select, value: "" }, ...labels.options]}
-            label={labels.interest}
-            labelClassName={dark ? "text-[#D6AE62]" : undefined}
-            className={dark ? "border-textlight bg-color3 text-bgwhite" : undefined}
-            error={fieldErrors.partnershipType}
-          />
-        </div>
+        {formError ? (
+          <p role="alert" className={dark ? "text-bgwhite" : "text-color1"}>
+            {formError}
+          </p>
+        ) : null}
       </div>
-      {formError ? (
-        <p role="alert" className={dark ? "text-bgwhite" : "text-color1"}>
-          {formError}
-        </p>
-      ) : null}
-      <Button
-        type="submit"
-        variant={dark ? "primary" : "secondary"}
-        className="w-full"
-        disabled={isSubmitting}
-      >
-        {isSubmitting ? "Submitting..." : submitLabel}
-      </Button>
+      <div className={isModal ? "bg-bg1 pb-safe-bottom" : ""}>
+        <Button
+          type="submit"
+          variant={dark ? "primary" : "secondary"}
+          className="w-full"
+          disabled={isSubmitting}
+        >
+          {isSubmitting ? "Submitting..." : submitLabel}
+        </Button>
+      </div>
     </form>
   );
 }

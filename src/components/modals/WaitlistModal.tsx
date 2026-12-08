@@ -18,11 +18,12 @@ export function WaitlistModal({ open, initialTab, onClose, onSuccess }: Waitlist
       onClose={onClose}
       title="Join the Renovate. List"
       description="Joining is 100% free, takes 1 minute, and reserves your spot for when official applications open on January 18."
-      className="max-w-screen-lg"
+      className="md:max-w-screen-lg"
     >
       <WaitlistForm
         key={`${open}-${initialTab}`}
         initialTab={initialTab}
+        isModal
         onSuccess={() => {
           onClose();
           onSuccess();

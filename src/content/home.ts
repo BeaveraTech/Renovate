@@ -56,8 +56,8 @@ const homeImages = {
   plumbers: {
     src: "/images/home/plumbers.jpg",
     alt: "Plumber working beneath a kitchen sink",
-    width: 848,
-    height: 1264,
+    width: 150,
+    height: 140,
   },
 } as const;
 
@@ -65,18 +65,15 @@ export const homeContent = {
   hero: {
     eyebrow: "Season 1",
     headline: {
-      firstLine: "Real Homes.",
-      accentLine: "Real Families.",
-      finalLine: "Extraordinary Transformations.",
+      firstLine: "THE NEXT BIG REVEAL STARTS HERE.",
     },
-    descriptions: [
-      "Nigeria's top Design Creatives compete to transform deserving families' homes.",
-      "You watch, you vote, and a family gets a brand-new beginning.",
-    ],
+    description:
+      "Designers compete. Families get transformed. Nigeria decides. Watch design creatives battle their ideas, skills and creativity to transform real homes into places families deserve to live.",
+
     joinLabel: "Join Waitlist",
     partnerLabel: "Partner With Us",
     backgroundImage: {
-      src: "/images/home/hero-bg.jpg",
+      src: "/images/home/hero-bg.png",
       alt: "A family viewing their renovated home beside a damaged room",
     },
     badge: "A Live Home Transformation Reality Show",
@@ -87,7 +84,7 @@ export const homeContent = {
       "Renovate. started with two problems that most people already see and few people fix.",
     items: [
       {
-        title: "Homes Are Out of Reach",
+        title: "Living Conditions Need to Change",
         description:
           "Nigeria is short of about 14.9 million homes. Behind that number are families in houses that leak, crowd, overheat or fall apart around them. ",
         image: homeImages.problem1,
@@ -216,14 +213,25 @@ export const homeContent = {
     eyebrow: "Season One Applications",
     title: "Ready to be part of Season One?",
     description:
-      "Whether you're a skilled Designer looking to build your brand or a Family seeking home restoration. Join our waitlist today. Join the waitlist to receive updates and be among the first to know when official applications open.",
-    label: "Joining the waitlist does not guarantee selection.",
+      "Whether you're a skilled Designer looking to build your brand or a Family seeking home restoration. Join our waitlist today.",
+    updates:
+      "Join the waitlist to receive updates and be among the first to know when official applications open",
+    disclaimer: "Joining the waitlist does not guarantee selection.",
     familyLabel: "Join as a Family",
     designerLabel: "Join as a Design Creative",
   },
-  sponsor: {
-    eyebrow: "For Brands & Corporate Sponsors",
-    title: "Back the show, reach millions, and transform lives.",
-    buttonLabel: "Request Partner Pack",
+  partner: {
+    eyebrow: "PARTNER WITH RENOVATE",
+    title: "Make your brand part of the transformation.",
+    description:
+      "Renovate creates a platform where brands meet audiences through entertainment, creativity, home improvement and meaningful social impact.",
+    benefits: [
+      "Brand visibility across show and digital platforms",
+      "Real product integration into home transformations",
+      "Audience engagement and community activation",
+      "Content, storytelling and campaign opportunities",
+      "Strategic partnership and category opportunities",
+    ],
+    buttonLabel: "Explore Partnership Opportunities",
   },
 } as const;

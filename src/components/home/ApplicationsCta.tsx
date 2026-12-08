@@ -11,24 +11,30 @@ export function ApplicationsCta() {
   const content = homeContent.applications;
 
   return (
-    <Section background="bg2">
+    <Section background="bg2" className="pb-gap" aria-labelledby="applications-heading">
       <Container>
-        <div className="grid gap-pad-md rounded-large border border-color1 bg-bgwhite p-pad-md md:grid-cols-[1fr_auto] md:items-center">
-          <div className="grid gap-pad-xs md:max-w-[650px]">
-            <p className="font-semibold text-color1">{content.eyebrow}</p>
-            <h2 className="text-cta-title">{content.title}</h2>
-            <p>{content.description} </p>
-            <span className="text-color1">{content.label}</span>
+        <div className="grid gap-gap rounded-large border border-color1 bg-bgwhite p-card lg:grid-cols-[minmax(0,1fr)_minmax(18rem,0.6fr)] lg:items-stretch">
+          <div className="grid content-start gap-stack-sm">
+            <p className="text-small font-semibold text-color1">{content.eyebrow}</p>
+            <h2
+              id="applications-heading"
+              className="text-header font-semibold text-balance text-color2"
+            >
+              {content.title}
+            </h2>
+            <p className="text-body text-pretty">{content.description}</p>
+            <p className="text-body text-pretty">{content.updates}</p>
+            <p className="text-small text-color1">{content.disclaimer}</p>
           </div>
-          <div className="flex flex-col gap-pad-xs">
+          <div className="flex flex-col gap-stack-sm md:flex-row lg:flex-col lg:justify-center">
             <Button
               variant="secondary"
-              className="w-full md:min-w-[382px]"
+              className="w-full"
               onClick={() => openWaitlist("home")}
             >
               {content.familyLabel}
             </Button>
-            <Button className="w-full md:min-w-[382px]" onClick={() => openWaitlist("designer")}>
+            <Button className="w-full" onClick={() => openWaitlist("designer")}>
               {content.designerLabel}
             </Button>
           </div>

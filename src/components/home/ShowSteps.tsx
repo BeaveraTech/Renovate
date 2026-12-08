@@ -8,15 +8,15 @@ export function ShowSteps() {
   return (
     <Section className="bg-bg2">
       <Container>
-        <SectionHeading title={homeContent.steps.title} className="mb-pad-lg" />
-        <div className="grid gap-pad-xs md:grid-cols-2 lg:grid-cols-3">
+        <SectionHeading title={homeContent.steps.title} className="mb-[24px] md:mb-[60px]" />
+        <div className="flex flex-wrap justify-center gap-[24px]">
           {homeContent.steps.items.map((step) => (
             <NumberedCard
               key={step.number}
               number={step.number}
               title={step.title}
               description={step.description}
-              className="items-center"
+              className="shrink-0 basis-full items-center lg:basis-[calc((100%_-_48px)_/_3)]"
             />
           ))}
         </div>

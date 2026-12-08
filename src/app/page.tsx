@@ -2,9 +2,9 @@ import { ApplicationsCta } from "@/components/home/ApplicationsCta";
 import { Hero } from "@/components/home/Hero";
 import { Judges } from "@/components/home/Judges";
 import { ProblemCards } from "@/components/home/ProblemCards";
+import { PartnerCta } from "@/components/home/PartnerCta";
 import { ShowSteps } from "@/components/home/ShowSteps";
 import { Solution } from "@/components/home/Solution";
-import { SponsorCta } from "@/components/home/SponsorCta";
 import { WatchTeaser } from "@/components/home/WatchTeaser";
 import { WhoIsOnTheShow } from "@/components/home/WhoIsOnTheShow";
 
@@ -25,7 +25,7 @@ export default function Home() {
       <WhoIsOnTheShow />
       <WatchTeaser />
       <ApplicationsCta />
-      <SponsorCta />
+      <PartnerCta />
     </main>
   );
 }

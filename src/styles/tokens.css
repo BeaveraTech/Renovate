@@ -22,6 +22,14 @@
   --color-bgwhite: #ffffff; /* white: cards, inputs */
   --color-textdark: #5e5e5e; /* body text */
   --color-textlight: #d0d5dd; /* text on dark backgrounds */
+  --color-text-medium: #737373;
+  --color-gold: #d6ae62;
+  --color-panel-muted: #e3e3e3;
+  --color-consent: #f1f1f1;
+  --color-forest: #24483d;
+  --color-cream-warm: #f3e7d0;
+  --color-offwhite: #f6f3eb;
+  --color-surface-soft: #f2f6f2;
   --color-divider-subtle: color-mix(in srgb, var(--color-textlight) 20%, transparent);
 
   /* ---- Typography: standard sizes -------------------------------------- */
@@ -33,6 +41,8 @@
   --text-body--line-height: 1.5;
   --text-small: 0.875rem;
   --text-small--line-height: 1.4;
+  --text-badge: clamp(0.625rem, calc(0.5rem + 0.625vw), 0.875rem);
+  --text-badge--line-height: 1.4;
 
   /* ---- Typography: fluid display sizes --------------------------------- */
   --text-hero: clamp(1.75rem, calc(1.25rem + 2.5vw), 3rem);
@@ -62,7 +72,7 @@
   --text-copy-25: clamp(1rem, calc(0.75rem + 1.25vw), 1.5625rem);
   --text-copy-25--line-height: 1.5;
   --text-section-heading: clamp(1.5rem, calc(1rem + 2.5vw), 2.5rem);
-  --text-section-heading--line-height: 1.2;
+  --text-section-heading--line-height: 72px;
   --text-section-description: clamp(1rem, calc(0.875rem + 0.625vw), 1.25rem);
   --text-section-description--line-height: 1.5;
   --text-section-title: clamp(1.5rem, calc(1.25rem + 1.5vw), 1.875rem);
@@ -71,6 +81,8 @@
   --text-cta-title--line-height: 1.2;
   --text-panel-title: clamp(1.75rem, calc(1.25rem + 1.25vw), 2.25rem);
   --text-panel-title--line-height: 1.2;
+  --text-partner-card-heading: clamp(1.5rem, calc(1.25rem + 0.5vw), 1.75rem);
+  --text-partner-card-heading--line-height: 1.2;
   --text-channel-title: clamp(1.5rem, calc(1rem + 1.875vw), 2.25rem);
   --text-channel-title--line-height: 1.2;
   --text-channel-copy: clamp(1rem, calc(0.75rem + 1.25vw), 1.5rem);
@@ -95,13 +107,39 @@
   --spacing-pad-xs: 16px; /* paddingXS */
   --spacing-pad-md: 20px; /* paddingMD */
   --spacing-pad-lg: 40px; /* paddingLG */
+  --spacing-gutter: clamp(1.25rem, calc(0.75rem + 2.5vw), 2.5rem);
+  --spacing-section: clamp(3.5rem, calc(2.5rem + 4vw), 6.5rem);
+  --spacing-gap: clamp(1.25rem, calc(1rem + 1.25vw), 2rem);
+  --spacing-stack-sm: clamp(0.75rem, calc(0.5rem + 0.625vw), 1rem);
+  --spacing-stack-md: clamp(1rem, calc(0.75rem + 1.25vw), 1.5rem);
+  --spacing-stack-lg: clamp(1.5rem, calc(1rem + 2.5vw), 2.5rem);
+  --spacing-stack-xl: clamp(2rem, calc(1.5rem + 2vw), 2.75rem);
+  --spacing-card: clamp(1.5rem, calc(1rem + 2.5vw), 2.5rem);
+  --spacing-overlap: clamp(3rem, calc(2rem + 4vw), 5.625rem);
+  --spacing-rule-small: 5rem;
+  --spacing-rule-large: 7.5rem;
+  --spacing-rule-thickness: 4px;
+  --spacing-avatar: clamp(4rem, calc(3rem + 4vw), 5.625rem);
+  --spacing-button-column: clamp(18rem, calc(16rem + 5vw), 24rem);
+  --spacing-display-offset: clamp(2.5rem, calc(2rem + 2vw), 4.375rem);
+  --spacing-control: 48px;
+  --spacing-safe-top: env(safe-area-inset-top);
+  --spacing-safe-bottom: env(safe-area-inset-bottom);
+  --spacing-modal-bottom: calc(var(--spacing-pad-lg) + var(--spacing-safe-bottom));
+  --spacing-logo: clamp(1.75rem, calc(1.5rem + 1vw), 2.5rem);
+  --spacing-logo-width: clamp(7.5rem, 16vw, 15.25rem);
   --spacing-hero-dot: 8px;
 
   /* ---- Layout ---------------------------------------------------------- */
-  --container-max-width: 1200px;
-  --height-home-hero: 36rem;
+  --container-max: 1200px;
+  --container-form: 650px;
+  --container-content: 753px;
+  --container-banner-copy: 1122px;
+  --modal-max-height: 92dvh;
+  --modal-desktop-max-height: 90dvh;
+  --height-home-hero: 673px;
   --height-hero-mobile-image: 9rem;
-  --object-position-home-hero: right center;
+  --object-position-home-hero: center%;
   --width-judge-card-mobile: 60%;
   --width-judge-card-tablet: 30%;
   --aspect-judge-portrait: 4 / 5;
@@ -115,8 +153,11 @@
   --radius-large: 20px;
   --radius-pill: 9999px;
   --radius-section-curve: 48px;
+  --radius-problem-curve: 80px;
+  --radius-hero: 32px;
 
   /* ---- Shadows ---------------------------------------------------------- */
+  --shadow-problem-card: 0px 7.68px 12px 4px #00000033;
   --shadow-card: 0 8px 24px rgb(20 35 50 / 8%);
 }
 

@@ -54,11 +54,11 @@ export const partnerContent = {
           "For cement, paint, roofing, interior, decor, lighting, and fitting manufacturers. Product placement integrated naturally into real home transformations.",
         icon: "chart",
       },
-      {
-        title: "Craft Partners",
-        description: "Tilers, Plumbers, masonry, ......",
-        icon: "home",
-      },
+      // {
+      //   title: "Craft Partners",
+      //   description: "Tilers, Plumbers, masonry, ......",
+      //   icon: "home",
+      // },
       {
         title: "Partner Sponsor",
         description:
@@ -78,6 +78,18 @@ export const partnerContent = {
         icon: "chart",
       },
     ],
+  },
+  craftPartner: {
+    title: "Partner with Renovate. as a Craft Partner",
+    description:
+      "The people who make the design real. Craft Partners are skilled firms and professionals, from carpenters and electricians to plumbers, tilers, painters and furniture makers, who deliver the work on screen. They are seen as the experts they are, with recognition for their skill and a profile that helps customers find them.",
+    buttonLabel: "Become a Craft Partner",
+    image: {
+      src: "/images/partner/craft.jpg",
+      alt: "A craftsman fitting electrical wiring into a fuse box",
+      width: 600,
+      height: 500,
+    },
   },
   platform: {
     title: "A Platform for Everyone.",

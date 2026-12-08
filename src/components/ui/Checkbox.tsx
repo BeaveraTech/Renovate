@@ -12,8 +12,8 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
     const checkboxId = id ?? generatedId;
 
     return (
-      <div className="grid gap-pad-xs">
-        <div className="flex items-center gap-pad-xs">
+      <div className="grid gap-stack-sm">
+        <div className="flex items-start gap-stack-sm">
           <input
             ref={ref}
             id={checkboxId}
@@ -21,7 +21,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
             aria-invalid={Boolean(error)}
             aria-describedby={error ? `${checkboxId}-error` : undefined}
             className={cn(
-              "size-[32px] rounded-small border-textdark accent-color1 focus-visible:ring-2 focus-visible:ring-color1 focus-visible:outline-none",
+              "w-[20px] h-[20px] shrink-0 rounded-small border-textdark accent-color1 focus-visible:ring-2 focus-visible:ring-color1 focus-visible:outline-none",
               className,
             )}
             {...props}

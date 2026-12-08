@@ -3,26 +3,10 @@
 import Image from "next/image";
 import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import {
-  FacebookIcon,
-  InstagramIcon,
-  LinkedInIcon,
-  TikTokIcon,
-  WhatsAppIcon,
-  XIcon,
-  CloseIcon,
-} from "@/components/icons";
-import { socialLinks } from "@/config/site";
+import { CloseIcon } from "@/components/icons";
+import { orderedSocialLinks } from "@/config/site";
 import { successContent } from "@/content/success";
-
-const socialPlatforms = [
-  { key: "facebook", Icon: FacebookIcon },
-  { key: "twitter", Icon: XIcon },
-  { key: "linkedin", Icon: LinkedInIcon },
-  { key: "instagram", Icon: InstagramIcon },
-  { key: "tiktok", Icon: TikTokIcon },
-  { key: "whatsapp", Icon: WhatsAppIcon },
-] as const;
+import { SocialIcon } from "@/components/ui/SocialIcon";
 
 export type SuccessVariant = "waitlist" | "partner";
 
@@ -103,7 +87,7 @@ function SuccessModalDialog({ variant, onClose, returnFocusElement }: SuccessMod
 
   return (
     <div
-      className={`fixed inset-0 z-9999 flex items-center justify-center bg-color3/80 p-pad-xs transition-opacity duration-200 motion-reduce:transition-none ${
+      className={`fixed inset-0 z-9999 flex items-center justify-center bg-color3/80 px-gutter transition-opacity duration-200 motion-reduce:transition-none md:items-center md:px-gutter md:py-gutter ${
         entered ? "opacity-100" : "opacity-0"
       }`}
       onMouseDown={(event) => {
@@ -116,16 +100,16 @@ function SuccessModalDialog({ variant, onClose, returnFocusElement }: SuccessMod
         aria-modal="true"
         aria-labelledby={headingId}
         aria-describedby={descriptionId}
-        className={`relative max-h-[calc(100dvh-var(--spacing-pad-xs)*2)] w-full max-w-md overflow-y-auto rounded-large bg-bg1 p-pad-md text-center shadow-card transition-[opacity,transform] duration-200 motion-reduce:transition-none sm:p-pad-lg md:min-w-[748px] md:rounded-section-curve ${
+        className={`relative max-h-[var(--modal-max-height)] w-full overflow-y-auto rounded-large bg-bg1 p-card pb-modal-bottom text-center shadow-card transition-[opacity,transform] duration-200 motion-reduce:transition-none md:max-w-screen-md md:rounded-large lg:max-h-[var(--modal-desktop-max-height)] ${
           entered ? "scale-100 opacity-100" : "scale-95 opacity-0"
-        } md:px-[94px]`}
+        } md:px-card`}
       >
         <button
           ref={closeButtonRef}
           type="button"
           aria-label="Close success message"
           onClick={onClose}
-          className="absolute top-pad-xs right-pad-xs inline-flex size-11 items-center justify-center rounded-pill text-color2/70 transition-colors hover:text-color2 focus-visible:ring-2 focus-visible:ring-color1 focus-visible:outline-none"
+          className="absolute top-gutter right-gutter inline-flex min-h-control min-w-control items-center justify-center rounded-pill text-color2/70 transition-colors hover:text-color2 focus-visible:ring-2 focus-visible:ring-color1 focus-visible:outline-none"
         >
           <CloseIcon className="size-5" />
         </button>
@@ -144,7 +128,7 @@ function SuccessModalDialog({ variant, onClose, returnFocusElement }: SuccessMod
           id={headingId}
           aria-live="polite"
           aria-atomic="true"
-          className="mt-pad-xs text-section-heading font-semibold text-color2 sm:text-header"
+          className="mt-pad-xs text-[24px] font-semibold text-color2 sm:text-header"
         >
           {content.title}
         </h2>
@@ -156,10 +140,9 @@ function SuccessModalDialog({ variant, onClose, returnFocusElement }: SuccessMod
         </p>
         <nav
           aria-label="Follow Renovate on social media"
-          className="mt-pad-md grid grid-cols-3 rounded-medium bg-bgwhite p-pad-xs sm:grid-cols-6"
+          className="mt-stack-md grid grid-cols-6 rounded-medium bg-bgwhite p-card md:grid-cols-6"
         >
-          {socialPlatforms.map(({ key, Icon }) => {
-            const social = socialLinks[key];
+          {orderedSocialLinks.map((social) => {
             return (
               <a
                 key={social.platform}
@@ -169,7 +152,7 @@ function SuccessModalDialog({ variant, onClose, returnFocusElement }: SuccessMod
                 aria-label={social.label}
                 className="inline-flex items-center justify-center rounded-medium text-color1 focus-visible:ring-2 focus-visible:ring-color1 focus-visible:outline-none"
               >
-                <Icon className="size-5 md:size-12" />
+                <SocialIcon platform={social.platform} className="size-5 md:size-12" />
               </a>
             );
           })}

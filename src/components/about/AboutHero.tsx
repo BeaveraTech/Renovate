@@ -3,6 +3,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { Container } from "@/components/layout/Container";
 import { ShowBadgeBand } from "@/components/layout/ShowBadgeBand";
+import { Logo } from "@/components/ui/Logo";
 import { aboutContent } from "@/content/about";
 import { homeContent } from "@/content/home";
 
@@ -19,22 +20,19 @@ export function AboutHero() {
   );
 
   return (
-    <div className="bg-[#24483D] pb-pad-lg">
-      <section className="bg-[#F3E7D0] pt-pad-md pb-pad-lg">
+    <div className="bg-forest pb-section">
+      <section className="bg-cream-warm py-[20px] md:py-[48px]">
         <Container>
-          <h1 className="mb-pad-md font-heading text-[45px] font-bold whitespace-nowrap text-color2">
-            Renovate<span className="text-color1">.</span>
-          </h1>
-          <div className="grid gap-pad-md lg:grid-cols-2 lg:items-stretch">
-            <div className="grid content-start gap-pad-xs">
-              <div className="relative aspect-about-hero-main overflow-hidden rounded-[32px] bg-bg2">
+          <div className="grid gap-gap lg:grid-cols-2 lg:items-stretch">
+            <div className="order-2 grid content-start gap-stack-sm lg:order-1">
+              <div className="relative aspect-about-hero-main overflow-hidden rounded-hero bg-bg2">
                 {existsSync(mainImagePath) ? (
                   <Image
                     src={aboutContent.hero.mainImage.src}
                     alt={aboutContent.hero.mainImage.alt}
                     fill
                     sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 560px"
-                    className="object-cover"
+                    className="h-[202px] object-cover"
                     priority
                   />
                 ) : (
@@ -45,14 +43,14 @@ export function AboutHero() {
                   />
                 )}
               </div>
-              <div className="relative aspect-about-hero-strip overflow-hidden rounded-[32px] bg-bg2">
+              <div className="relative aspect-about-hero-strip overflow-hidden rounded-hero bg-bg2">
                 {existsSync(stripImagePath) ? (
                   <Image
                     src={aboutContent.hero.stripImage.src}
                     alt={aboutContent.hero.stripImage.alt}
                     fill
                     sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 560px"
-                    className="object-cover"
+                    className="h-[77px] object-cover"
                     style={{
                       objectPosition: "var(--object-position-about-hero-strip)",
                     }}
@@ -66,7 +64,7 @@ export function AboutHero() {
                 )}
               </div>
             </div>
-            <div className="flex items-center rounded-large bg-color2 p-pad-md text-copy-25 text-textlight lg:p-pad-lg">
+            <div className="order-2 flex items-center rounded-[32px] bg-color2 p-[24px] text-[16px] leading-[26px] text-textlight md:text-[20px] md:leading-[37px] lg:order-2">
               <p>{aboutContent.hero.paragraph}</p>
             </div>
           </div>

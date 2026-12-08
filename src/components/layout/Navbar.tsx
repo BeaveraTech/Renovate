@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -9,7 +8,7 @@ import { cn } from "@/lib/utils";
 import { CloseIcon, MenuIcon } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { useModal } from "@/components/modals/ModalProvider";
-import logo from "../../../public/svgs/logo.svg";
+import { Logo } from "@/components/ui/Logo";
 import { Container } from "./Container";
 
 export interface NavbarProps {
@@ -75,7 +74,7 @@ export function Navbar({ className }: NavbarProps) {
       }
     };
 
-    const mediaQuery = window.matchMedia("(min-width: 48rem)");
+    const mediaQuery = window.matchMedia("(min-width: 64rem)");
     const handleBreakpointChange = (event: MediaQueryListEvent) => {
       if (event.matches) closeMenu();
     };
@@ -98,28 +97,28 @@ export function Navbar({ className }: NavbarProps) {
   };
 
   return (
-    <header className={cn("sticky top-0 z-50 w-full bg-bg1", className)}>
+    <header className={cn("sticky top-0 z-50 w-full bg-bg1 pt-safe-top", className)}>
       <Container>
         <nav
           aria-label="Primary navigation"
-          className="mx-auto grid w-full max-w-screen-xl grid-cols-[1fr_auto] items-center gap-x-pad-xs py-pad-xs md:flex md:justify-between"
+          className="mx-auto grid w-full grid-cols-[1fr_auto] items-center gap-x-pad-xs py-stack-sm lg:flex lg:justify-between"
         >
           <Link
             href="/"
             aria-label="Renovate home"
             className="text-color2 focus-visible:ring-2 focus-visible:ring-color1 focus-visible:outline-none"
           >
-            <Image src={logo} alt="Renovate Logo" width={244} height={40} />
+            <Logo priority />
           </Link>
-          <div className="hidden md:flex md:gap-0 lg:gap-pad-md">
+          <div className="hidden lg:flex lg:gap-stack-md">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 aria-current={pathname === link.href ? "page" : undefined}
                 className={cn(
-                  "transition-ease border-b-2 border-transparent px-pad-xs py-[10px] text-center font-heading text-body tracking-track1 text-color3 hover:rounded-b-xl hover:border-color2 focus-visible:ring-2 focus-visible:ring-color1 focus-visible:outline-none md:px-0 lg:px-pad-xs",
-                  pathname === link.href && "rounded-b-xl border-color2 font-semibold",
+                  "transition-ease border-b-2 border-transparent px-pad-xs py-[10px] text-center font-heading text-body tracking-track1 text-color3  hover:border-color2 focus-visible:ring-2 focus-visible:ring-color1 focus-visible:outline-none",
+                  pathname === link.href && " border-color2 font-semibold",
                 )}
               >
                 {link.label}
@@ -129,7 +128,7 @@ export function Navbar({ className }: NavbarProps) {
           <Button
             variant="primary"
             onClick={() => openWaitlist("home")}
-            className="hidden min-h-11 md:inline-flex"
+            className="hidden min-h-control lg:inline-flex"
           >
             Join Waitlist
           </Button>
@@ -145,7 +144,7 @@ export function Navbar({ className }: NavbarProps) {
                 open: current.pathname !== pathname || !current.open,
               }))
             }
-            className="ml-auto inline-flex min-h-11 min-w-11 items-center justify-center rounded-pill text-color2 focus-visible:ring-2 focus-visible:ring-color1 focus-visible:outline-none md:hidden"
+            className="ml-auto inline-flex min-h-control min-w-control items-center justify-center rounded-pill text-color2 focus-visible:ring-2 focus-visible:ring-color1 focus-visible:outline-none lg:hidden"
           >
             {menuOpen ? <CloseIcon className="size-6" /> : <MenuIcon className="size-6" />}
           </button>
@@ -157,14 +156,14 @@ export function Navbar({ className }: NavbarProps) {
         aria-hidden={!menuOpen}
         inert={!menuOpen}
         className={cn(
-          "absolute top-full left-0 z-50 w-full border-t border-textlight bg-bg1 px-pad-md py-pad-xs text-color2 shadow-card transition duration-200 motion-reduce:transition-none md:hidden",
+          "absolute top-full left-0 z-50 w-full border-t border-textlight bg-bg1 px-gutter pt-stack-sm pb-stack-sm text-color2 shadow-card transition duration-200 motion-reduce:transition-none lg:hidden",
           menuOpen
             ? "visible translate-y-0 opacity-100"
             : "pointer-events-none invisible -translate-y-pad-xs opacity-0",
         )}
       >
         <nav aria-label="Mobile navigation">
-          <div className="grid gap-pad-xs">
+          <div className="grid gap-stack-sm">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
@@ -172,14 +171,14 @@ export function Navbar({ className }: NavbarProps) {
                 aria-current={pathname === link.href ? "page" : undefined}
                 onClick={() => closeMenu()}
                 className={cn(
-                  "inline-flex min-h-11 items-center rounded-medium px-pad-xs font-heading text-body text-color2 focus-visible:ring-2 focus-visible:ring-color1 focus-visible:outline-none",
+                  "inline-flex min-h-control items-center rounded-medium px-pad-xs font-heading text-body text-color2 focus-visible:ring-2 focus-visible:ring-color1 focus-visible:outline-none",
                   pathname === link.href && "bg-color2 font-semibold text-bg1",
                 )}
               >
                 {link.label}
               </Link>
             ))}
-            <Button variant="primary" onClick={handleJoinWaitlist} className="min-h-11 w-full">
+            <Button variant="primary" onClick={handleJoinWaitlist} className="min-h-control w-full">
               Join Waitlist
             </Button>
           </div>

@@ -24,11 +24,11 @@ export function SegmentedToggle({
   className,
 }: SegmentedToggleProps) {
   return (
-    <div className={cn("grid gap-pad-xs", className)}>
+    <div className={cn("grid gap-stack-sm", className)}>
       <div
         role="radiogroup"
         aria-label={label}
-        className="grid grid-cols-2 gap-pad-xs rounded-medium bg-[#E3E3E3] px-pad-xs py-[10px] sm:gap-pad-md sm:rounded-large sm:px-pad-md"
+        className="grid grid-cols-2 gap-[4px] md:gap-[8px] rounded-[10px] bg-panel-muted py-[4px] px-[4px] md:rounded-large md:px-[20px] md:py-[10px]"
       >
         {options.map((option) => {
           const active = option.value === value;
@@ -41,7 +41,7 @@ export function SegmentedToggle({
               disabled={option.disabled}
               onClick={() => onChange(option.value)}
               className={cn(
-                "rounded-large px-pad-xs py-[8px] focus-visible:ring-2 focus-visible:ring-color1 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 sm:px-pad-md sm:py-pad-xs",
+                "min-h-control text-[10px] md:text-[14px] rounded-large px-[4px] focus-visible:ring-2 focus-visible:ring-color1 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 md:px-[16px]",
                 active
                   ? "bg-color2 text-bgwhite shadow-card"
                   : "border border-textlight text-textdark",

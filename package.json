@@ -9,6 +9,7 @@
     "lint": "eslint",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "check:responsive": "node scripts/check-overflow.mjs",
     "db:new": "supabase migration new",
     "db:dry-run:dev": "node scripts/supabase-db.mjs dev --dry-run",
     "db:push:dev": "node scripts/supabase-db.mjs dev",
@@ -28,6 +29,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/turbopack": "^4",
     "@types/node": "^20",
     "@types/react": "^19",

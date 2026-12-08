@@ -8,35 +8,34 @@ export function WhoIsOnTheShow() {
   return (
     <Section background="bgwhite">
       <Container>
-        <SectionHeading title={homeContent.cast.title} className="mb-pad-lg" />
-        <div className="grid grid-cols-2 gap-pad-xs lg:grid-cols-4">
+        <SectionHeading title={homeContent.cast.title} className="mb-[24px]" />
+        <div className="flex flex-wrap justify-center gap-gap">
           {homeContent.cast.roles.map((role) => (
             <article
               key={role.name}
-              className="rounded-medium border border-textlight bg-bgwhite p-pad-xs text-center shadow-card"
+              className="w-full shrink-0 basis-[calc((100%_-_var(--spacing-gap))_/_2)] rounded-medium border border-textlight bg-bgwhite p-[8px] shadow-card md:basis-[calc((100%_-_var(--spacing-gap)_-_var(--spacing-gap))_/_3)] xl:basis-[calc((100%_-_var(--spacing-gap)_-_var(--spacing-gap)_-_var(--spacing-gap))_/_4)]"
             >
-              <div className="relative mb-pad-xs aspect-video overflow-hidden rounded-small bg-bg1">
-                <Image
-                  src={role.image.src}
-                  alt={role.image.alt}
-                  width={role.image.width}
-                  height={role.image.height}
-                  sizes="(max-width: 1024px) 45vw, 25vw"
-                  className="absolute inset-0 h-full w-full object-cover"
-                  loading="lazy"
-                />
-              </div>
-              <h3 className="text-title">{role.name}</h3>
+              <Image
+                src={role.image.src}
+                alt={role.image.alt}
+                width={role.image.width}
+                height={role.image.height}
+                // sizes="(max-width: 1024px) 45vw, 25vw"
+                className="mb-[10px] h-[140px] w-full rounded-small object-cover md:h-[207px]"
+                loading="lazy"
+                style={{ objectPosition: "top" }}
+              />
+              <p className="text-[14px] text-color2 md:text-center md:text-[20px]">{role.name}</p>
             </article>
           ))}
         </div>
-        <div className="mt-[44px] flex items-center justify-center gap-pad-md">
-          <div className="h-[1px] w-[80px] bg-textlight sm:w-[120px]"></div>
-          <div className="flex items-center gap-hero-dot rounded-pill bg-[#F2F6F2] px-pad-md py-[12px]">
-            <div className="min-h-[7px] min-w-[7px] rounded-full bg-color1"></div>
-            <p className="text-center text-[10px]">{homeContent.cast.badge}</p>
+        <div className="mt-stack-xl flex items-center justify-center gap-stack-md">
+          <div className="hidden w-rule-small border-t border-textlight md:block md:w-rule-large"></div>
+          <div className="flex items-center gap-hero-dot rounded-[18px] bg-surface-soft p-pad-xs md:rounded-pill md:px-pad-md md:py-stack-sm">
+            <div className="hidden size-hero-dot rounded-full bg-color1 md:block"></div>
+            <p className="text-center text-[14px] md:text-badge">{homeContent.cast.badge}</p>
           </div>
-          <div className="h-[1px] w-[80px] bg-textlight sm:w-[120px]"></div>
+          <div className="hidden w-rule-small border-t border-textlight md:block md:w-rule-large"></div>
         </div>
       </Container>
     </Section>

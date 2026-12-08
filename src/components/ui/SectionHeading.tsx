@@ -19,16 +19,18 @@ export function SectionHeading({
   return (
     <div
       className={cn(
-        "mx-auto grid gap-pad-xs",
+        "mx-auto grid gap-[24px] sm:gap-0",
         align === "center" ? "text-center" : "text-left",
         className,
       )}
       {...props}
     >
       {eyebrow ? <p className="font-semibold text-color1">{eyebrow}</p> : null}
-      <h2 className="text-section-heading">{title}</h2>
+      <h2 className="text-[28px] leading-[37px] md:text-[40px] md:leading-[72px]">{title}</h2>
       {description ? (
-        <p className="text-center text-section-description text-[#737373]">{description}</p>
+        <p className="text-center text-section-description font-regular text-text-medium">
+          {description}
+        </p>
       ) : null}
     </div>
   );

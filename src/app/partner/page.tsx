@@ -1,4 +1,5 @@
 import { CorePillars } from "@/components/partner/CorePillars";
+import { CraftPartnerCard } from "@/components/partner/CraftPartnerCard";
 import { PartnerHero } from "@/components/partner/PartnerHero";
 import { PartnerPackSection } from "@/components/partner/PartnerPackSection";
 import { PlatformForEveryone } from "@/components/partner/PlatformForEveryone";
@@ -17,6 +18,7 @@ export default function PartnerPage() {
       <PartnerHero />
       <WhyPartner />
       <SponsorshipOpportunities />
+      <CraftPartnerCard />
       <PlatformForEveryone />
       <CorePillars />
       <PartnerPackSection />

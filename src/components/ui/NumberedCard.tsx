@@ -5,30 +5,34 @@ export interface NumberedCardProps extends HTMLAttributes<HTMLDivElement> {
   number: string;
   title: string;
   description: string;
+  isWide?: boolean
 }
 
 export function NumberedCard({
   number,
   title,
   description,
+  isWide=true,
   className,
   ...props
 }: NumberedCardProps) {
   return (
     <div
       className={cn(
-        "max-w-[410px] rounded-large bg-bgwhite p-[35px] pt-[60px] shadow-card",
+        "w-full rounded-large bg-bgwhite p-[24px] shadow-card md:grid md:grid-cols-[auto_1fr_2fr] md:items-center md:gap-stack-md lg:block",
         className,
       )}
       {...props}
     >
-      <div className="mb-[37px] flex items-center border-b border-[#073B3A80] pb-[14px]">
-        <span className="flex-1 border-r border-[#073B3A80] text-number font-semibold text-color1">
+      <div className="mb-[18px] flex items-center gap-stack-sm border-b border-color2/50 pb-[18px] md:col-span-2 md:mb-0 md:mb-[37px] md:border-b-0 md:pb-0 lg:mb-stack-md lg:border-b lg:pb-stack-sm">
+        <span className={`${isWide ? "min-w-[90px]" : "min-w-fit"} text-[44px] leading-[54px] font-semibold text-color1 ${isWide ? "md:min-w-[166px]" : "md:min-w-[110px]"} md:border-r md:border-color2/50 md:text-[64px] md:leading-[100%]`}>
           {number}
         </span>
-        <h3 className="flex-1 pl-[24px] text-title">{title}</h3>
+        <h3 className="text-title">{title}</h3>
       </div>
-      <p className="text-copy-18 text-[#737373]">{description}</p>
+      <p className="text-[16px] leading-[25px] text-textdark md:col-start-3 md:text-[18px] md:leading-[28px] lg:col-start-auto">
+        {description}
+      </p>
     </div>
   );
 }

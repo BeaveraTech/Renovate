@@ -11,9 +11,9 @@ const socialCards = [
 
 export function SocialLinks() {
   return (
-    <section className="rounded-large border border-color1 bg-bgwhite p-pad-xs sm:p-pad-md">
+    <section className="rounded-large border border-color1 bg-bg1 p-[16px] md:p-card">
       <h2 className="sr-only">{watchContent.socialsTitle}</h2>
-      <div className="grid gap-pad-xs lg:grid-cols-3">
+      <div className="flex flex-wrap justify-center gap-[12px] md:gap-[24px]">
         {socialCards.map(({ label, handle, href, Icon }) => {
           const contents = (
             <>
@@ -23,7 +23,7 @@ export function SocialLinks() {
             </>
           );
           const className =
-            "grid min-h-32 content-center justify-items-center gap-pad-xs rounded-large bg-color2 p-pad-md text-center text-bgwhite";
+            "grid min-h-control w-full shrink-0 content-center justify-items-center gap-stack-sm rounded-large bg-color2 p-card text-center text-bgwhite md:basis-[calc((100%_-_24px)_/_2)] lg:basis-[calc((100%_-_48px)_/_3)]";
 
           return href ? (
             <Link

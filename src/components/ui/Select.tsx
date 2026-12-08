@@ -20,7 +20,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
     const selectId = id ?? generatedId;
 
     return (
-      <div className="grid gap-[10px]">
+      <div className="grid gap-stack-sm">
         <label
           htmlFor={selectId}
           className={cn("text-left font-semibold text-color2", labelClassName)}
@@ -33,7 +33,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
           aria-invalid={Boolean(error)}
           aria-describedby={error ? `${selectId}-error` : undefined}
           className={cn(
-            "w-full rounded-medium border border-textlight bg-bgwhite px-pad-xs py-pad-xs text-body text-color2 focus:border-color1 focus:ring-2 focus:ring-color1 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50",
+            "min-h-control w-full rounded-medium border border-textlight bg-bgwhite px-pad-xs text-body text-color2 focus:border-color1 focus:ring-2 focus:ring-color1 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50",
             error && "border-color1",
             className,
           )}

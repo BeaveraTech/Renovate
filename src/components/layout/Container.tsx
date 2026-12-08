@@ -8,8 +8,8 @@ export interface ContainerProps extends HTMLAttributes<HTMLDivElement> {
 export function Container({ children, className, ...props }: ContainerProps) {
   return (
     <div
-      className={cn("mx-auto w-full px-pad-xs", className)}
-      style={{ maxWidth: "var(--container-max-width)" }}
+      className={cn("mx-auto w-full px-gutter", className)}
+      style={{ maxWidth: "var(--container-max)" }}
       {...props}
     >
       {children}
