@@ -38,7 +38,7 @@ export function PartnerCta() {
             href="/partner"
             className={buttonClassName(
               "cream",
-              "home-partner-card-button w-full text-center lg:self-end",
+              "text-[14px] sm:text-[16px] md:text-[20px] w-full text-center lg:self-end",
             )}
           >
             {content.buttonLabel}

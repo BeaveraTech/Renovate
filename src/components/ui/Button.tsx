@@ -8,7 +8,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const baseClasses =
-  "inline-flex min-h-control items-center justify-center rounded-pill px-pad-lg font-semibold focus-visible:ring-2 focus-visible:ring-color1 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50";
+  "inline-flex min-h-control items-center justify-center rounded-pill px-[10px] sm:px-[16px] md:px-pad-lg font-semibold focus-visible:ring-2 focus-visible:ring-color1 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50";
 
 const variants: Record<ButtonVariant, string> = {
   primary: "bg-color1 text-bgwhite hover:opacity-90",

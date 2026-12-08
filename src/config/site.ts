@@ -31,6 +31,7 @@ export const footerQuickLinks = [
 ] as const;
 
 export const footerSupportLinks = [
+  { label: "FAQ", href: "/faq" },
   { label: "Contact Us", href: "/about#contact" },
   { label: "Terms", href: "/terms" },
   { label: "Privacy Policy", href: "/privacy" },

@@ -42,7 +42,7 @@ export function Footer({ className }: FooterProps) {
                   rel="noopener noreferrer"
                   className="text-textlight focus-visible:ring-2 focus-visible:ring-color1 focus-visible:outline-none"
                 >
-                  <SocialIcon platform={social.platform} className="size-5" />
+                  <SocialIcon platform={social.platform} className="size-6" />
                 </Link>
               ))}
             </nav>
