@@ -1,0 +1,7 @@
+.next
+node_modules
+public
+docs
+package-lock.json
+*.md
+supabase/.temp

@@ -1,9 +1,32 @@
-import Image from "next/image";
+import { ApplicationsCta } from "@/components/home/ApplicationsCta";
+import { Hero } from "@/components/home/Hero";
+import { Judges } from "@/components/home/Judges";
+import { ProblemCards } from "@/components/home/ProblemCards";
+import { PartnerCta } from "@/components/home/PartnerCta";
+import { ShowSteps } from "@/components/home/ShowSteps";
+import { Solution } from "@/components/home/Solution";
+import { WatchTeaser } from "@/components/home/WatchTeaser";
+import { WhoIsOnTheShow } from "@/components/home/WhoIsOnTheShow";
+
+export const metadata: Metadata = {
+  title: "Home | Renovate.",
+  description:
+    "Real homes, real stories, and extraordinary transformations. Watch, vote, and help a family get a brand new beginning.",
+};
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <h1 className="font-bold text-3xl">Renovate App</h1>
-    </div>
+    <main className="flex-1">
+      <Hero />
+      <ProblemCards />
+      <Solution />
+      <ShowSteps />
+      <Judges />
+      <WhoIsOnTheShow />
+      <WatchTeaser />
+      <ApplicationsCta />
+      <PartnerCta />
+    </main>
   );
 }
+import type { Metadata } from "next";
