@@ -7,7 +7,7 @@ export const partnerContent = {
     buttonLabel: "Request the sponsorship deck",
     portraitsAlt: "Placeholder portraits of Renovate. partners",
     mainImage: {
-      src: "/images/partner/hero.png",
+      src: "/images/partner/partner-hero.png",
       alt: "Placeholder for Renovate. partners",
       width: 560,
       height: 560,

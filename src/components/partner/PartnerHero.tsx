@@ -25,6 +25,7 @@ export function PartnerHero() {
           height={partnerContent.hero.mainImage.height}
           sizes="(min-width: 1024px) 384px, 100vw"
           className="mx-auto h-auto w-full max-w-sm"
+          loading="eager"
         />
       </Container>
     </section>
