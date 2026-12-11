@@ -4,6 +4,10 @@ import { siteConfig } from "@/config/site";
 import { ModalProvider } from "@/components/modals/ModalProvider";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { ConsentProvider } from "@/components/cookies/ConsentProvider";
+import { CookieConsentBanner } from "@/components/cookies/CookieConsentBanner";
+import { CookiePreferencesDialog } from "@/components/cookies/CookiePreferencesDialog";
+import { GoogleAnalytics } from "@/components/cookies/GoogleAnalytics";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -39,11 +43,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${plusJakartaSans.variable} ${inter.variable} ${playfairDisplay.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
-        <ModalProvider>
-          <Navbar />
-          <div className="flex flex-1 flex-col">{children}</div>
-          <Footer />
-        </ModalProvider>
+        <ConsentProvider>
+          <ModalProvider>
+            <Navbar />
+            <div className="flex flex-1 flex-col">{children}</div>
+            <Footer />
+          </ModalProvider>
+          <CookieConsentBanner />
+          <CookiePreferencesDialog />
+          <GoogleAnalytics />
+        </ConsentProvider>
       </body>
     </html>
   );

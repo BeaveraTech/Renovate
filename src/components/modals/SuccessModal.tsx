@@ -8,7 +8,7 @@ import { orderedSocialLinks } from "@/config/site";
 import { successContent } from "@/content/success";
 import { SocialIcon } from "@/components/ui/SocialIcon";
 
-export type SuccessVariant = "waitlist" | "partner";
+export type SuccessVariant = "waitlist" | "partner" | "craft-partner";
 
 export interface SuccessModalProps {
   open: boolean;

@@ -11,7 +11,7 @@ import { partnerContent } from "@/content/partner";
 export function CraftPartnerCard() {
   const [imageAvailable, setImageAvailable] = useState(true);
   const [imageLoaded, setImageLoaded] = useState(false);
-  const { openPartnerPack } = useModal();
+  const { openCraftPartner } = useModal();
   const { title, description, buttonLabel, image } = partnerContent.craftPartner;
 
   return (
@@ -56,10 +56,7 @@ export function CraftPartnerCard() {
               <Button
                 variant="secondary"
                 className="mt-auto w-full rounded-small"
-                onClick={() => {
-                  // TODO: replace with a dedicated Craft Partner registration form once designed.
-                  openPartnerPack();
-                }}
+                onClick={openCraftPartner}
               >
                 {buttonLabel}
               </Button>

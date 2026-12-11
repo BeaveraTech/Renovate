@@ -14,7 +14,14 @@ export interface ModalProps {
   className?: string;
 }
 
-export function Modal({ open, onClose, title, description, children, className }: ModalProps) {
+export function Modal({
+  open,
+  onClose,
+  title,
+  description,
+  children,
+  className,
+}: ModalProps) {
   const titleId = useId();
   const descriptionId = useId();
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -78,7 +85,8 @@ export function Modal({ open, onClose, title, description, children, className }
 
   return createPortal(
     <div
-      className="fixed inset-0 z-9999 flex items-center justify-center bg-color3/80 px-gutter md:items-center md:px-gutter md:py-gutter"
+      className={cn(
+        "fixed inset-0 z-9999 flex items-center justify-center bg-color3/80 px-gutter md:items-center md:px-gutter md:py-gutter")}
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
@@ -98,24 +106,33 @@ export function Modal({ open, onClose, title, description, children, className }
           type="button"
           aria-label="Close dialog"
           onClick={onClose}
-          className="absolute top-gutter right-gutter hidden min-h-control min-w-control items-center justify-center rounded-pill bg-textdark text-color2 focus-visible:ring-2 focus-visible:ring-color1 focus-visible:outline-none md:inline-flex"
+          className={cn(
+            "absolute top-gutter right-gutter hidden min-h-control min-w-control items-center justify-center rounded-pill bg-textdark text-color2 focus-visible:ring-2 focus-visible:ring-color1 focus-visible:outline-none md:inline-flex")}
         >
           <X aria-hidden="true" className="m-auto text-bgwhite" />
         </button>
-        <div className="shrink-0">
-          <h2 id={titleId} className="pr-0 md:pr-control text-[24px] md:text-header font-bold">
+        <div className={cn("shrink-0")}>
+          <h2
+            id={titleId}
+            className={cn(
+              "pr-0 text-[24px] md:text-[45px] font-semibold text-color2 md:pr-control")}
+          >
             {title}
           </h2>
           {description ? (
             <p
               id={descriptionId}
-              className="mx-auto mt-stack-sm max-w-form text-[16px] md:text-section-description"
+              className={cn(
+                "mx-auto mt-stack-sm max-w-form text-section-description text-textdark")}
             >
               {description}
             </p>
           ) : null}
         </div>
-        <div className="mx-auto mt-stack-lg flex min-h-0 w-full max-w-form flex-1 flex-col">
+        <div
+          className={cn(
+            "mx-auto mt-stack-lg flex min-h-0 w-full max-w-form flex-1 flex-col")}
+        >
           {children}
         </div>
       </div>

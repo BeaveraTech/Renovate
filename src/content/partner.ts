@@ -43,10 +43,16 @@ export const partnerContent = {
     title: "Sponsorship Opportunities",
     items: [
       {
-        title: "Headline / Title Sponsor",
+        title: "Headline Sponsor",
         description:
-          "Exclusive broadcast naming rights (“Renovate sponsored by [Your Brand]”), prime episode integration, and dominant logo placement across all channels.",
+          "Official naming rights and the highest level of brand association, with your brand name incorporated into the official show title and prominent visibility across agreed show, broadcast and promotional platforms.",
         icon: "home",
+      },
+      {
+        title: "Title Sponsor",
+        description:
+          'Exclusive broadcast naming rights ("Renovate sponsored by [Your Brand]"), with prominent brand recognition, sponsorship attribution and integrated visibility across agreed show and promotional platforms.',
+        icon: "chart",
       },
       {
         title: "Category / Material Sponsors",
@@ -54,11 +60,6 @@ export const partnerContent = {
           "For cement, paint, roofing, interior, decor, lighting, and fitting manufacturers. Product placement integrated naturally into real home transformations.",
         icon: "chart",
       },
-      // {
-      //   title: "Craft Partners",
-      //   description: "Tilers, Plumbers, masonry, ......",
-      //   icon: "home",
-      // },
       {
         title: "Partner Sponsor",
         description:
@@ -153,7 +154,8 @@ export const partnerContent = {
       placeholder: "Type here",
       select: "Select",
       options: [
-        { label: "Headline / Title Sponsor", value: "title" },
+        { label: "Headline Sponsor", value: "title" },
+        { label: "Title Sponsor", value: "headline" },
         { label: "Category / Material Sponsor", value: "material" },
         { label: "Barter Sponsor", value: "barter" },
         { label: "Media and Distribution Partner", value: "media" },

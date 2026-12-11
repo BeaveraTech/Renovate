@@ -16,6 +16,7 @@ export function PartnerPackModal({ open, onClose, onSuccess }: PartnerPackModalP
       onClose={onClose}
       title="Partner With Renovate"
       description="Get the official partner pack, reach estimates, and custom integration options."
+      className="md:max-w-screen-lg"
     >
       <PartnerPackForm
         onSuccess={() => {

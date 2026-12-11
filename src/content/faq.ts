@@ -84,10 +84,14 @@ export const faqCategories: FaqCategory[] = [
         ],
       },
       {
-        // TODO: appears in the collapsed design only, with no answer text provided.
         id: "who-can-participate",
         question: "Who can participate in Renovate.?",
-        answer: null,
+        answer: [
+          {
+            type: "p",
+            text: "Renovate. is open to families, Design Creatives and Craft Partners who meet the requirements for their respective categories. Everyone else can also watch, follow and participate as an audience member.",
+          },
+        ],
       },
     ],
   },
@@ -161,11 +165,14 @@ export const faqCategories: FaqCategory[] = [
         ],
       },
       {
-        // TODO: the supplied answer was a copy of "How can I become a Craft Partner?"
-        // and does not answer this question. Needs real text from the owner.
         id: "professional-qualifications",
         question: "Do I need professional qualifications to participate?",
-        answer: null,
+        answer: [
+          {
+            type: "p",
+            text: "Not necessarily. Applicants and registrants should demonstrate relevant skills and ability for their respective categories. Specific requirements will be provided during the process.",
+          },
+        ],
       },
       {
         id: "waitlist-before-applying",
@@ -272,11 +279,14 @@ export const faqCategories: FaqCategory[] = [
         ],
       },
       {
-        // TODO: the supplied answer was about "recurring fees" and "Private Viewings",
-        // text from a different product. It must not be published. Needs real text.
         id: "how-selected",
         question: "How are participants selected?",
-        answer: null,
+        answer: [
+          {
+            type: "p",
+            text: "Applicants are assessed according to the requirements of their respective categories. Selection considers factors such as eligibility, suitability, skills and the needs of the production.",
+          },
+        ],
       },
       {
         id: "home-guarantee",
