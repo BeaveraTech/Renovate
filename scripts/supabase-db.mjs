@@ -26,4 +26,9 @@ const run = (args) => {
 };
 
 run(["link", "--project-ref", projectRef]);
-run(["db", "push", "--remote", ...(mode === "--dry-run" ? ["--dry-run"] : [])]);
+run([
+  "db",
+  "push",
+  "--remote",
+  ...(mode === "--dry-run" ? ["--dry-run"] : environment === "dev" ? ["--yes"] : []),
+]);

@@ -2,13 +2,14 @@
 
 export const siteConfig = {
   name: "Renovate.",
+  url: process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "") || "https://renovatetv.com",
   company: "Beavera Limited",
   tagline: "You watch, you vote, and a family gets a brand new beginning.",
   description:
     "A live show where Nigeria's top design creatives compete to transform real family homes. You watch, you vote, and one family gets a new beginning.",
   applicationsOpenDate: "Jan 18",
   contact: {
-    email: "hello@renovateshow.ng",
+    email: "hello@renovatetv.com",
     whatsapp: "+234 (0) 800 000 0000", // placeholder from design
     location: "Lagos, Nigeria",
   },
@@ -39,7 +40,6 @@ export const footerSupportLinks = [
   { label: "Review Policy", href: "/review-policy" },
 ] as const;
 
-// TODO: replace with real URLs
 export const socialLinks = {
   facebook: {
     platform: "facebook",

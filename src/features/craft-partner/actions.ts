@@ -1,7 +1,12 @@
 "use server";
 
+import { createElement } from "react";
 import { craftPartnerContent } from "@/content/craft-partner";
+import { craftPartnerEmail } from "@/content/emails";
+import { CraftPartnerWelcome } from "@/emails/CraftPartnerWelcome";
 import { createSupabaseAdminClient } from "@/lib/supabase/server";
+import { getFirstName } from "@/lib/email/names";
+import { scheduleConfirmationEmail } from "@/lib/email/schedule";
 import type { ActionResult } from "@/types/action-result";
 import { craftPartnerSchema } from "./schema";
 
@@ -32,15 +37,19 @@ export async function registerCraftPartner(input: unknown): Promise<ActionResult
   // TODO: add real rate limiting; an in-memory limiter is unreliable on serverless hosting.
   try {
     const supabase = createSupabaseAdminClient();
-    const { error } = await supabase.from("craft_partner_registrations").insert({
-      name: parsed.data.name,
-      contact_person: parsed.data.contactPerson,
-      email: parsed.data.email,
-      phone: parsed.data.phone,
-      specialization: parsed.data.specialization,
-      specialization_tags: parsed.data.specialization_tags,
-      consent: parsed.data.consent,
-    });
+    const { data, error } = await supabase
+      .from("craft_partner_registrations")
+      .insert({
+        name: parsed.data.name,
+        contact_person: parsed.data.contactPerson,
+        email: parsed.data.email,
+        phone: parsed.data.phone,
+        specialization: parsed.data.specialization,
+        specialization_tags: parsed.data.specialization_tags,
+        consent: parsed.data.consent,
+      })
+      .select("id")
+      .single();
 
     if (error?.code === "23505") {
       return {
@@ -61,6 +70,16 @@ export async function registerCraftPartner(input: unknown): Promise<ActionResult
       }
       return { ok: false, code: "server", error: craftPartnerContent.submitError };
     }
+
+    scheduleConfirmationEmail(supabase, "craft_partner_registrations", {
+      to: parsed.data.email,
+      subject: craftPartnerEmail.subject,
+      react: createElement(CraftPartnerWelcome, {
+        firstName: getFirstName(parsed.data.contactPerson),
+      }),
+      template: "craft-partner-welcome",
+      rowId: data.id,
+    });
 
     return { ok: true };
   } catch (error) {

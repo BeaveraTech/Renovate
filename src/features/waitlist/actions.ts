@@ -1,7 +1,12 @@
 "use server";
 
+import { createElement } from "react";
 import { waitlistSchema } from "./schema";
 import { createSupabaseAdminClient } from "@/lib/supabase/server";
+import { waitlistEmail } from "@/content/emails";
+import { WaitlistWelcome } from "@/emails/WaitlistWelcome";
+import { getFirstName } from "@/lib/email/names";
+import { scheduleConfirmationEmail } from "@/lib/email/schedule";
 import type { ActionResult } from "@/types/action-result";
 
 const genericError = "We couldn't submit your sign-up. Please try again later.";
@@ -33,17 +38,21 @@ export async function joinWaitlist(input: unknown): Promise<ActionResult> {
   // TODO: add real rate limiting; an in-memory limiter is unreliable on serverless hosting.
   try {
     const supabase = createSupabaseAdminClient();
-    const { error } = await supabase.from("waitlist_signups").insert({
-      type: parsed.data.type,
-      full_name: parsed.data.fullName,
-      whatsapp: parsed.data.whatsapp,
-      email: parsed.data.email,
-      state: parsed.data.state,
-      city: parsed.data.city,
-      specialization: parsed.data.specialization,
-      home_description: parsed.data.homeDescription,
-      consent: parsed.data.consent,
-    });
+    const { data, error } = await supabase
+      .from("waitlist_signups")
+      .insert({
+        type: parsed.data.type,
+        full_name: parsed.data.fullName,
+        whatsapp: parsed.data.whatsapp,
+        email: parsed.data.email,
+        state: parsed.data.state,
+        city: parsed.data.city,
+        specialization: parsed.data.specialization,
+        home_description: parsed.data.homeDescription,
+        consent: parsed.data.consent,
+      })
+      .select("id")
+      .single();
 
     if (error?.code === "23505") {
       return {
@@ -57,6 +66,16 @@ export async function joinWaitlist(input: unknown): Promise<ActionResult> {
       console.error("Waitlist insert failed.", { code: error.code });
       return { ok: false, code: "server", error: genericError };
     }
+
+    scheduleConfirmationEmail(supabase, "waitlist_signups", {
+      to: parsed.data.email,
+      subject: waitlistEmail.subject,
+      react: createElement(WaitlistWelcome, {
+        firstName: getFirstName(parsed.data.fullName),
+      }),
+      template: "waitlist-welcome",
+      rowId: data.id,
+    });
 
     return { ok: true };
   } catch (error) {

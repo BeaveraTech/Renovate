@@ -1,0 +1,3 @@
+alter table public.waitlist_signups add column confirmation_email_sent_at timestamptz;
+alter table public.partner_requests add column confirmation_email_sent_at timestamptz;
+alter table public.craft_partner_registrations add column confirmation_email_sent_at timestamptz;

@@ -21,12 +21,12 @@ export const metadata: Metadata = {
     title: "Renovate.",
     description: siteConfig.description,
     images: [
-      { url: "/images/shared/og-placeholder.svg", alt: "Renovate. home transformation show" },
+      { url: "/apple-icon.png", alt: "Renovate. home transformation show" },
     ],
     type: "website",
   },
   icons: {
-    icon: "/icon.svg",
+    icon: "/icon.png",
   },
 };
 

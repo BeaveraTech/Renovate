@@ -1,0 +1,13 @@
+{
+  "name": "Renovate.",
+  "short_name": "Renovate.",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#073B3A",
+  "background_color": "#F6F0E6",
+  "icons": [
+    { "src": "/android-chrome-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/android-chrome-maskable-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
