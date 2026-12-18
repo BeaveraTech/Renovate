@@ -7,12 +7,9 @@ export function SponsorshipOpportunities() {
   return (
     <section className="bg-bg1 py-[36px]">
       <Container>
-        <p className="mb-[16px] block text-center text-[14px] font-regular text-color2 md:mb-[24px] md:hidden">
-          Sponsorship Opportunity
-        </p>
         <SectionHeading
           title={partnerContent.opportunities.title}
-          className="mx-auto mb-pad-md w-fit border-b border-color1"
+          className="mx-auto mb-pad-md w-fit border-b pb-[4px] border-color1"
         />
         <div className="flex flex-wrap justify-center gap-gap">
           {partnerContent.opportunities.items.map((item) => {

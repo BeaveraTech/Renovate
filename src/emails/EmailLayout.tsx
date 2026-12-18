@@ -287,8 +287,7 @@ function EmailButton({ label, href }: EmailButtonProps) {
         href={href}
         style={{
           display: "inline-block",
-          minHeight: emailTheme.buttonMinHeight,
-          padding: `0 ${emailTheme.spacing.buttonHorizontal}`,
+          padding: `${emailTheme.spacing.buttonHorizontal}`,
           borderRadius: emailTheme.buttonRadius,
           backgroundColor: emailTheme.colors.color2,
           color: emailTheme.colors.bgwhite,

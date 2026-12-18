@@ -13,16 +13,16 @@ export function Hero() {
 
   return (
     <section className="bg-gradient-to-r from-[#12392F] from-0% via-[#24483D] via-48% to-[#082B25] to-100% pb-section">
-      <div className="home-hero relative isolate min-h-[793px] md:min-h-[var(--height-home-hero)]">
-        <div className="relative h-[793px] overflow-hidden md:absolute md:inset-0 md:h-auto">
+      <div className="home-hero relative isolate min-h-[693px] md:min-h-[var(--height-home-hero)]">
+        <div className="relative h-[693px] overflow-hidden md:absolute md:inset-0 md:h-auto">
           <Image
             src={homeContent.hero.backgroundImage.src}
             alt={homeContent.hero.backgroundImage.alt}
             fill
             priority
             sizes="100vw"
-            className="object-cover"
-            style={{ objectPosition: "var(--object-position-home-hero)" }}
+            className="relative object-cover object-[calc(50%_-_80px)_35%] md:object-[var(--object-position-home-hero)]"
+            // style={{ objectPosition: "var(--object-position-home-hero)" }}
           />
           <div className="absolute z-10 mt-[32px] flex w-full items-center justify-center gap-card text-color1 md:hidden">
             <span aria-hidden="true" className="w-[30px] border-t border-color1 md:w-[80px]" />

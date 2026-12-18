@@ -76,7 +76,7 @@ export function Footer({ className }: FooterProps) {
             </nav>
 
             <nav aria-label="Support links">
-              <h2 className="text-[14px text-bgwhite">Support</h2>
+              <h2 className="text-[14px] text-bgwhite">Support</h2>
               <ul className="mt-stack-md grid gap-[12px] text-[14px] text-textlight">
                 {footerSupportLinks.map((link) => (
                   <li key={link.label}>
